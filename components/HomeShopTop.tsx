@@ -119,8 +119,8 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
               >
                 {FEATURED_PRODUCT_SLUG === 'double-torx-coupe-ligne-ceramique' ? (
                   <video
-                    src="/dt-coupe/demo-coupe.mp4"
-                    poster="/dt-coupe/demo-coupe.jpg"
+                    src="/dt-coupe/demo-rotation.mp4"
+                    poster="/dt-coupe/demo-rotation.jpg"
                     autoPlay
                     loop
                     muted

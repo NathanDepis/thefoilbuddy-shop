@@ -97,21 +97,21 @@ export default async function ProductPage({
     );
   }
 
-  // Double Torx + ceramic line cutter: real photos (studio cut-outs + sunset shots
-  // per colourway) and a short muted cutting demo replace the provisional packshot.
+  // Double Torx + ceramic line cutter: real, unretouched photos (square crops, both colourways)
+  // plus short muted cutting and turning demos replace the provisional packshot.
   if ((product.slug ?? '').normalize('NFC') === 'double-torx-coupe-ligne-ceramique') {
     const name = product.name ?? '';
     const d = '/dt-coupe';
     galleryImages.splice(
       0,
       galleryImages.length,
-      { url: `${d}/studio-vert-rouge.jpg`, alt: `${name} – vert / rouge` },
+      { url: `${d}/vert-rouge-1.jpg`, alt: `${name} – vert / rouge` },
       { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` },
-      { url: `${d}/plage-vert-rouge.jpg`, alt: `${name} – vert / rouge` },
-      { url: `${d}/studio-jaune-orange.jpg`, alt: `${name} – jaune / orange` },
-      { url: `${d}/plage-jaune-orange.jpg`, alt: `${name} – jaune / orange` },
-      { url: `${d}/studio-vert-rouge-lame.jpg`, alt: `${name} – lame céramique` },
-      { url: `${d}/plage-jaune-orange-2.jpg`, alt: `${name} – jaune / orange` },
+      { url: `${d}/jaune-orange-1.jpg`, alt: `${name} – jaune / orange` },
+      { url: `${d}/demo-rotation.mp4`, alt: name, type: 'video', poster: `${d}/demo-rotation.jpg` },
+      { url: `${d}/vert-rouge-2.jpg`, alt: `${name} – vert / rouge` },
+      { url: `${d}/jaune-orange-2.jpg`, alt: `${name} – jaune / orange` },
+      { url: `${d}/jaune-orange-dos.jpg`, alt: `${name} – jaune / orange, dos` },
     );
   }
 
