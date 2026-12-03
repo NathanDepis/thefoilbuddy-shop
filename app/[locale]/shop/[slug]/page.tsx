@@ -155,6 +155,34 @@ export default async function ProductPage({
     }
   }
 
+  // Double Torx + coupe-ligne: each model exists in one colour (T30/T40 yellow-orange,
+  // T30/T45 red-green, read on the engravings). Picking one sets the other; gallery follows.
+  let links: Record<string, Record<string, string>> | undefined;
+  if ((product.slug ?? '').normalize('NFC') === 'double-torx-coupe-ligne-ceramique') {
+    const name = product.name ?? '';
+    const d = '/dt-coupe';
+    const M40 = 'T30/T40 + coupe-ligne', M45 = 'T30/T45 + coupe-ligne';
+    links = {
+      [M40]: { Couleur: 'Jaune-Orange' },
+      [M45]: { Couleur: 'Rouge-Vert' },
+      'Jaune-Orange': { 'Modèle': M40 },
+      'Rouge-Vert': { 'Modèle': M45 },
+    };
+    choiceImages['Jaune-Orange'] = [
+      { url: `${d}/jaune-orange-1.jpg`, alt: `${name} – T30/T40 jaune / orange` },
+      { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` },
+      { url: `${d}/jaune-orange-2.jpg`, alt: `${name} – T30/T40 jaune / orange` },
+      { url: `${d}/jaune-orange-dos.jpg`, alt: `${name} – T30/T40, encoche CUT` },
+    ];
+    choiceImages['Rouge-Vert'] = [
+      { url: `${d}/vert-rouge-1.jpg`, alt: `${name} – T30/T45 rouge / vert` },
+      { url: `${d}/demo-rotation.mp4`, alt: name, type: 'video', poster: `${d}/demo-rotation.jpg` },
+      { url: `${d}/vert-rouge-2.jpg`, alt: `${name} – T30/T45 rouge / vert` },
+      { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` },
+    ];
+    for (const k of Object.keys(choiceImages)) if (!['Jaune-Orange', 'Rouge-Vert'].includes(k)) delete choiceImages[k];
+  }
+
   const seo = productMeta(locale, product.slug);
   const reviewStats = getReviewStats(product.slug);
   const productUrl = `${SITE_URL}/${locale}/shop/${encodeURIComponent((product.slug ?? '').normalize('NFC'))}`;
@@ -222,6 +250,7 @@ export default async function ProductPage({
           options={options}
           productImages={galleryImages}
           choiceImages={choiceImages}
+          links={links}
         >
         <div className="grid md:grid-cols-2 gap-10 mb-16">
           <GalleryConnected productName={displayName} />

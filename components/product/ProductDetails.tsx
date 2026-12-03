@@ -25,21 +25,30 @@ export function VariantProvider({
   options,
   productImages,
   choiceImages,
+  links,
   children,
 }: {
   options: ProductOption[];
   productImages: Media[];
   /** Per-choice image sets, keyed by choice value (e.g. "Jaune-Orange"). */
   choiceImages: Record<string, Media[]>;
+  /** Choice value → other options it forces (variants that only exist in one colour). */
+  links?: Record<string, Record<string, string>>;
   children: React.ReactNode;
 }) {
-  const [selected, setSelected] = useState<Record<string, string>>(() => {
+  const [selected, setRaw] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
     for (const opt of options) {
       if (opt.choices[0]?.value) init[opt.name] = opt.choices[0].value;
     }
-    return init;
+    const first = Object.values(init)[0];
+    return first && links?.[first] ? { ...init, ...links[first] } : init;
   });
+  const setSelected = (next: Record<string, string>) => {
+    const changed = Object.keys(next).find((k) => next[k] !== selected[k]);
+    const v = changed ? next[changed] : undefined;
+    setRaw(v && links?.[v] ? { ...next, ...links[v] } : next);
+  };
 
   const activeImages = useMemo<Media[]>(() => {
     for (const value of Object.values(selected)) {
@@ -51,6 +60,7 @@ export function VariantProvider({
 
   const value = useMemo<Ctx>(
     () => ({ selected, setSelected, activeImages }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [selected, activeImages],
   );
 
