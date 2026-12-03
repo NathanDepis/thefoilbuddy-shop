@@ -117,7 +117,19 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
                 href={localeHref(locale, `/shop/${featured.slug}`)}
                 className="relative shrink-0 w-32 h-32 sm:w-40 sm:h-40 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden bg-white"
               >
-                {featured.media?.mainMedia?.image?.url && (
+                {FEATURED_PRODUCT_SLUG === 'double-torx-coupe-ligne-ceramique' ? (
+                  <video
+                    src="/dt-coupe/demo-coupe.mp4"
+                    poster="/dt-coupe/demo-coupe.jpg"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    aria-label={translateProductName(locale, featured.slug ?? undefined, featured.name ?? undefined) ?? ''}
+                    className="w-full h-full object-cover"
+                  />
+                ) : featured.media?.mainMedia?.image?.url && (
                   <img
                     src={featured.media.mainMedia.image.url}
                     alt={translateProductName(locale, featured.slug ?? undefined, featured.name ?? undefined) ?? ''}

@@ -97,6 +97,24 @@ export default async function ProductPage({
     );
   }
 
+  // Double Torx + ceramic line cutter: real photos (studio cut-outs + sunset shots
+  // per colourway) and a short muted cutting demo replace the provisional packshot.
+  if ((product.slug ?? '').normalize('NFC') === 'double-torx-coupe-ligne-ceramique') {
+    const name = product.name ?? '';
+    const d = '/dt-coupe';
+    galleryImages.splice(
+      0,
+      galleryImages.length,
+      { url: `${d}/studio-vert-rouge.jpg`, alt: `${name} – vert / rouge` },
+      { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` },
+      { url: `${d}/plage-vert-rouge.jpg`, alt: `${name} – vert / rouge` },
+      { url: `${d}/studio-jaune-orange.jpg`, alt: `${name} – jaune / orange` },
+      { url: `${d}/plage-jaune-orange.jpg`, alt: `${name} – jaune / orange` },
+      { url: `${d}/studio-vert-rouge-lame.jpg`, alt: `${name} – lame céramique` },
+      { url: `${d}/plage-jaune-orange-2.jpg`, alt: `${name} – jaune / orange` },
+    );
+  }
+
   const options: ProductOption[] = (product.productOptions ?? [])
     .map((opt) => ({
       name: opt.name ?? '',
