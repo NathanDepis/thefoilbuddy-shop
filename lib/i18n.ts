@@ -607,7 +607,7 @@ const PRODUCT_DESCRIPTION_OVERRIDES: Record<Locale, Record<string, string>> = {
       '<p>Le seul outil qu\'il te faut sur l\'eau, maintenant avec un coupe-ligne.</p>' +
       '<p>La dernière version du Foil Buddy : le Double Torx que tu connais, avec une encoche CUT et une lame céramique intégrée. Tu règles ton foil, et si tu restes accroché, tu glisses la ligne dans l\'encoche CUT pour la couper.</p>' +
       '<ul>' +
-      '<li><p>Deux-en-un : T30 pour ton stab, T40 pour ton aile avant.</p></li>' +
+      '<li><p>Deux-en-un : T30 pour ton stab, T40 (ou T45) pour ton aile avant.</p></li>' +
       '<li><p>Coupe-ligne céramique : glisse la ligne dans l\'encoche CUT pour la couper. Filet, bout de pêche, ligne de wing : ça tranche net. La céramique ne rouille pas.</p></li>' +
       '<li><p>Sans danger dans la poche : la lame reste au fond de l\'encoche, pas de lame à l\'air.</p></li>' +
       '<li><p>Insubmersible : couleurs haute visibilité et conception flottante. Il reste en surface.</p></li>' +
@@ -616,7 +616,7 @@ const PRODUCT_DESCRIPTION_OVERRIDES: Record<Locale, Record<string, string>> = {
       '<p>&nbsp;</p>' +
       '<p>GUIDE DE COMPATIBILITÉ</p>' +
       '<p>&nbsp;</p>' +
-      '<p>T30 / T40&nbsp;&nbsp; F-One, Armstrong, Sabfoil, Takuma, etc.</p>',
+      '<p>T30 / T40&nbsp;&nbsp; F-One, Armstrong, Sabfoil, Takuma, etc.<br>T30 / T45&nbsp;&nbsp; Duotone, AFS, Sroka, Indiana.</p>',
     'outil-flottant-coupe-ligne-clé-torx-t45':
       '<p>TheFoilBuddy – Clé Torx Flottante + Coupe-ligne</p>' +
       '<p>Un seul outil. Tout ce qu\'il te faut.</p>' +
