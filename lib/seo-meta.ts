@@ -51,7 +51,7 @@ export const PRODUCT_META: Record<Locale, Record<string, SeoMeta>> = {
         'Le tool foil qui flotte : Torx T30 pour le stab, T45 pour l’aile avant. Titane grade 5, zéro rouille, tient dans la combi. 39,95 €.',
     },
     'outil-flottant-coupe-ligne-clé-torx-t45': {
-      title: 'Clé Torx T45 flottante + coupe-ligne foil | Foil Buddy',
+      title: 'Single Torx + coupe-ligne flottant (1 clé T30, T40 ou T45) | Foil Buddy',
       description:
         'Clé Torx T45 et coupe-ligne en un seul outil flottant : règle ton foil, coupe-ligne intégré, titane qui ne rouille pas. 34,95 €.',
     },
@@ -88,7 +88,7 @@ export const PRODUCT_META: Record<Locale, Record<string, SeoMeta>> = {
         'The foil tool that floats: Torx T30 for the stabilizer, T45 for the front wing. Grade 5 titanium, never rusts, fits in your wetsuit. €39.95.',
     },
     'outil-flottant-coupe-ligne-clé-torx-t45': {
-      title: 'Floating Torx T45 key + line cutter for foil | Foil Buddy',
+      title: 'Single Torx + line cutter, floating (1 key: T30, T40 or T45) | Foil Buddy',
       description:
         'Torx T45 key and line cutter in one floating tool: adjust your foil, built-in line cutter, rust-proof titanium. €34.95.',
     },

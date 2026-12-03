@@ -272,6 +272,20 @@ export default async function ProductPage({
             <h1 className="text-3xl sm:text-4xl font-bold leading-tight">
               {displayName}
             </h1>
+            {(() => {
+              const sl = (product.slug ?? '').normalize('NFC');
+              const keys =
+                sl === 'outil-flottant-coupe-ligne-clé-torx-t45'
+                  ? locale === 'fr' ? '1 seule clé Torx (T30, T40 ou T45)' : 'Just 1 Torx key (T30, T40 or T45)'
+                  : sl === 'double-torx-coupe-ligne-ceramique'
+                    ? locale === 'fr' ? '2 clés Torx : T30 + T40 ou T45' : '2 Torx keys: T30 + T40 or T45'
+                    : null;
+              return keys ? (
+                <p className="mt-2 inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3 py-1 text-sm font-semibold text-white/85">
+                  {keys}
+                </p>
+              ) : null;
+            })()}
             {partner && (
               <p className="mt-2 text-sm text-white/70">
                 <a

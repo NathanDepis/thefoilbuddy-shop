@@ -512,12 +512,16 @@ export function localeHref(locale: Locale, path: string): string {
  * guessing headers — keep in sync with the prod site.
  */
 const PRODUCT_NAME_OVERRIDES: Record<Locale, Record<string, string>> = {
-  en: {},
+  en: {
+    // Single key + cutter: say "Single" so nobody mixes it up with the new Double Torx + cutter.
+    'outil-flottant-coupe-ligne-clé-torx-t45': 'Single Torx + line cutter',
+    'outil-flottant-coupe-ligne-cl%C3%A9-torx-t45': 'Single Torx + line cutter',
+  },
   fr: {
-    'outil-flottant-coupe-ligne-clé-torx-t45': 'Clé Torx Flottante + Coupe-ligne',
+    'outil-flottant-coupe-ligne-clé-torx-t45': 'Single Torx + coupe-ligne',
     // Fallback with URL-encoded variant some browsers produce
     'outil-flottant-coupe-ligne-cl%C3%A9-torx-t45':
-      'Clé Torx Flottante + Coupe-ligne',
+      'Single Torx + coupe-ligne',
     // The 2 Foil Buddy SKUs keep their branded names on the prod FR site.
     'leash-foil-lotura-dortokai': 'Leash foil Lotura',
     'pochette-etanche-a3d-sport': 'Pochette étanche A3D Sport',

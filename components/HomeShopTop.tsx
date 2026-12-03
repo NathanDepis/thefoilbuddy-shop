@@ -260,8 +260,8 @@ const MODEL_LABELS: Record<string, { fr: [string, string]; en: [string, string] 
     en: ['T30/T45', 'Torx T30 and T45, for foils assembled with T45 screws.'],
   },
   'outil-flottant-coupe-ligne-clé-torx-t45': {
-    fr: ['Coupe-ligne', 'Une clé Torx (T30, T40 ou T45) avec coupe-ligne intégré.'],
-    en: ['Line cutter', 'One Torx key (T30, T40 or T45) with a built-in line cutter.'],
+    fr: ['Single Torx + coupe-ligne', '1 seule clé Torx (T30, T40 ou T45) avec coupe-ligne intégré.'],
+    en: ['Single Torx + line cutter', 'Just 1 Torx key (T30, T40 or T45) with a built-in line cutter.'],
   },
 };
 
