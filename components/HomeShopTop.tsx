@@ -4,13 +4,14 @@ import {
   t,
   localeHref,
   translateProductName,
-  isNewProduct,
   FEATURED_PRODUCT_SLUG,
   type Locale,
 } from '@/lib/i18n';
 import { isPreorder, preorderBadge } from '@/lib/partner-products';
 import { sortCatalog, isFoilBuddyTool } from '@/lib/catalog-order';
 import { addToCart } from '@/app/[locale]/shop/actions';
+import FoilBuddyPicker, { type PickerModel } from './FoilBuddyPicker';
+import { partnerExtra } from '@/lib/partner-products';
 
 type P = {
   _id?: string | null;
@@ -49,7 +50,7 @@ function QuickAdd({ id, locale, label, compact }: { id: string; locale: Locale; 
 
 /** Home top: compact hero carrying the featured new tool (photo, price, add to cart),
  * trust chips, then the Foil Buddy tools grid straight away. */
-export default async function HomeShopTop({ locale }: { locale: Locale }) {
+export default async function HomeShopTop({ locale, heading }: { locale: Locale; heading?: { title: string; subtitle: string } }) {
   const all = t(locale);
   const d = all.landing;
   const fr = locale === 'fr';
@@ -63,7 +64,11 @@ export default async function HomeShopTop({ locale }: { locale: Locale }) {
     items = [];
   }
   const featured = items.find((p) => (p.slug ?? '').normalize('NFC') === FEATURED_PRODUCT_SLUG);
-  const tools = items.filter((p) => isFoilBuddyTool(p.slug));
+  const tools = items.filter((p) => isFoilBuddyTool(p.slug) && p._id !== featured?._id);
+  const news = items.filter((p) => partnerExtra(p.slug));
+  const models = buildModels(tools, locale);
+  const prices = models.map((m) => m.priceValue).filter((n) => n > 0);
+  const minModel = models.find((m) => m.priceValue === Math.min(...prices));
 
   const L = {
     newBadge: all.shop.newBadge,
@@ -73,8 +78,21 @@ export default async function HomeShopTop({ locale }: { locale: Locale }) {
     pitch: fr
       ? 'Le Double Torx en titane qui flotte, avec une lame céramique pour couper filet ou ligne.'
       : 'The floating titanium Double Torx, now with a ceramic blade to cut a net or a line.',
-    toolsTitle: fr ? 'Les Foil Buddy' : 'Foil Buddy tools',
+    newTitle: fr ? 'Ils viennent d\'arriver' : 'Just arrived',
     seeAll: fr ? 'Toute la boutique' : 'Whole shop',
+  };
+
+  const PL = {
+    title: 'The Foil Buddy',
+    from: fr ? 'à partir de' : 'from',
+    fromPrice: minModel?.price ?? '',
+    pitch: fr
+      ? "La clé Torx qui flotte, accrochée à ton harnais ou ton leash. Choisis ton modèle, ton coloris, c'est parti."
+      : 'The floating Torx key, clipped to your harness or leash. Pick your model and colour, done.',
+    model: fr ? 'Modèle' : 'Model',
+    add: all.product.addToCart,
+    see: fr ? 'Voir la fiche' : 'See details',
+    bundle: all.shop.bundlePromo,
   };
 
   return (
@@ -88,9 +106,9 @@ export default async function HomeShopTop({ locale }: { locale: Locale }) {
         <div className="relative grid md:grid-cols-[1fr_minmax(0,420px)] gap-5 md:gap-10 items-center">
           <div>
             <h1 className="text-[1.7rem] sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
-              {d.title}
+              {heading?.title ?? d.title}
             </h1>
-            <p className="hidden sm:block text-lg text-white/75 leading-relaxed mt-4">{d.subtitle}</p>
+            <p className="hidden sm:block text-lg text-white/75 leading-relaxed mt-4">{heading?.subtitle ?? d.subtitle}</p>
           </div>
 
           {featured?._id ? (
@@ -138,8 +156,64 @@ export default async function HomeShopTop({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ====== TRUST CHIPS ====== */}
-      <section className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6">
+      {/* ====== FOIL BUDDY (one block, all variants) ====== */}
+      {models.length > 0 && (
+        <section id="tools" className="mb-6 scroll-mt-24">
+          <FoilBuddyPicker models={models} locale={locale} L={PL} />
+        </section>
+      )}
+
+      {/* ====== NEW ARRIVALS ====== */}
+      {news.length > 0 && (
+        <section id="new" className="mb-8 scroll-mt-24">
+          <div className="flex items-baseline justify-between mb-3">
+            <h2 className="text-xl sm:text-2xl font-semibold text-white">{L.newTitle}</h2>
+            <Link href={localeHref(locale, '/shop')} className="text-sm text-[#4DB8C7]">
+              {L.seeAll} →
+            </Link>
+          </div>
+          <ul className="-mx-4 px-4 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-2 sm:pb-0 [scrollbar-width:none]">
+            {news.map((p) => {
+              const extra = partnerExtra(p.slug);
+              const pre = isPreorder(p.slug);
+              return (
+                <li key={p._id} className="snap-start shrink-0 w-[42%] sm:w-auto">
+                  <Link
+                    href={localeHref(locale, `/shop/${p.slug}`)}
+                    className="group flex flex-col h-full rounded-2xl border border-white/10 bg-white/5 overflow-hidden hover:border-[#4DB8C7]/60 transition"
+                  >
+                    <div className="relative aspect-square bg-white overflow-hidden">
+                      {p.media?.mainMedia?.image?.url && (
+                        <img src={p.media.mainMedia.image.url} alt={p.name ?? ''} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                      )}
+                      <span
+                        className={`absolute top-2 left-2 rounded-full text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 ${
+                          pre ? 'bg-[#FFC937]' : 'bg-[#9ED63A]'
+                        }`}
+                      >
+                        {pre ? preorderBadge(locale) : L.newBadge}
+                      </span>
+                    </div>
+                    <div className="p-3 flex-1 flex flex-col">
+                      <h3 className="text-sm font-semibold text-white leading-snug line-clamp-2 min-h-[2.5em]">
+                        {translateProductName(locale, p.slug ?? undefined, p.name ?? undefined) ?? p.name}
+                      </h3>
+                      {extra && <p className="text-[11px] text-white/50 mt-0.5 line-clamp-1">{extra.byline[locale]}</p>}
+                      <div className="mt-auto pt-2 flex items-center justify-between">
+                        <span className="text-base font-bold text-white">{priceOf(p)}</span>
+                        <span className="text-xs text-[#4DB8C7]">{L.see.split(' ')[0]} →</span>
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+
+      <section className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
         {d.trustBar.map((item, i) => (
           <span
             key={item}
@@ -155,50 +229,79 @@ export default async function HomeShopTop({ locale }: { locale: Locale }) {
         ))}
       </section>
 
-      {/* ====== TOOLS GRID ====== */}
-      {tools.length > 0 && (
-        <section id="tools" className="mb-10 scroll-mt-24">
-          <div className="flex items-baseline justify-between mb-3">
-            <h2 className="text-xl sm:text-2xl font-semibold text-white">{L.toolsTitle}</h2>
-            <Link href={localeHref(locale, '/shop')} className="text-sm text-[#4DB8C7]">
-              {L.seeAll} →
-            </Link>
-          </div>
-          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {tools.map((p) => (
-              <li key={p._id} className="flex flex-col rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
-                <Link href={localeHref(locale, `/shop/${p.slug}`)} className="group block">
-                  <div className="relative aspect-square bg-white/5 overflow-hidden">
-                    {p.media?.mainMedia?.image?.url && (
-                      <img src={p.media.mainMedia.image.url} alt={p.name ?? ''} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-                    )}
-                    {isPreorder(p.slug) ? (
-                      <span className="absolute top-2 left-2 rounded-full bg-[#FFC937] text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
-                        {preorderBadge(locale)}
-                      </span>
-                    ) : (
-                      isNewProduct(p.slug ?? undefined) && (
-                        <span className="absolute top-2 left-2 rounded-full bg-[#9ED63A] text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
-                          {L.newBadge}
-                        </span>
-                      )
-                    )}
-                  </div>
-                  <div className="px-3 pt-2.5">
-                    <h3 className="text-sm font-semibold text-white leading-snug line-clamp-2 min-h-[2.5em]">
-                      {translateProductName(locale, p.slug ?? undefined, p.name ?? undefined) ?? p.name}
-                    </h3>
-                    <p className="text-base font-bold text-white/95 mt-1">{priceOf(p)}</p>
-                  </div>
-                </Link>
-                <div className="px-3 pb-3 pt-2 mt-auto">
-                  {p._id && <QuickAdd id={p._id} locale={locale} label={L.add} compact />}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </>
   );
+}
+
+const COLORS: Record<string, { fr: string; en: string; c: [string, string] }> = {
+  'Rouge-Vert': { fr: 'Rouge-vert', en: 'Red-green', c: ['#E2332B', '#2BA84A'] },
+  'Jaune-Orange': { fr: 'Jaune-orange', en: 'Yellow-orange', c: ['#F6D21E', '#F27A1A'] },
+};
+
+const MODEL_LABELS: Record<string, { fr: [string, string]; en: [string, string] }> = {
+  'tool-titanium-torx-t30-t45-green-red': {
+    fr: ['T30/T40', 'Le classique : Torx T30 et T40, les plus courants sur les foils.'],
+    en: ['T30/T40', 'The classic: Torx T30 and T40, the most common on foils.'],
+  },
+  'tool-titanium-torx-t30-t45-yellow-orange': {
+    fr: ['T30/T45', 'Torx T30 et T45, pour les foils montés en T45.'],
+    en: ['T30/T45', 'Torx T30 and T45, for foils assembled with T45 screws.'],
+  },
+  'outil-flottant-coupe-ligne-clé-torx-t45': {
+    fr: ['Coupe-ligne', 'Une clé Torx (T30, T40 ou T45) avec coupe-ligne intégré.'],
+    en: ['Line cutter', 'One Torx key (T30, T40 or T45) with a built-in line cutter.'],
+  },
+};
+
+const OPTION_LABELS: Record<string, { fr: string; en: string }> = {
+  color: { fr: 'Coloris', en: 'Colour' },
+  couleur: { fr: 'Coloris', en: 'Colour' },
+  size: { fr: 'Clé Torx', en: 'Torx key' },
+};
+
+type RawProduct = P & {
+  productOptions?: Array<{
+    name?: string | null;
+    choices?: Array<{ value?: string | null; description?: string | null; media?: { items?: Array<{ image?: { url?: string | null } | null }> | null } | null }> | null;
+  }> | null;
+  priceData?: { price?: number | null; formatted?: { price?: string | null } | null } | null;
+};
+
+function buildModels(tools: P[], locale: Locale): (PickerModel & { priceValue: number })[] {
+  return (tools as RawProduct[])
+    .filter((p) => p._id && p.slug)
+    .map((p) => {
+      const slug = (p.slug ?? '').normalize('NFC');
+      const ml = MODEL_LABELS[slug]?.[locale];
+      return {
+        id: p._id!,
+        slug,
+        label: ml?.[0] ?? translateProductName(locale, slug, p.name ?? undefined) ?? '',
+        sub: ml?.[1] ?? '',
+        price: priceOf(p),
+        priceValue: p.priceData?.price ?? 0,
+        image: p.media?.mainMedia?.image?.url ?? undefined,
+        href: localeHref(locale, `/shop/${p.slug}`),
+        options: (p.productOptions ?? [])
+          .filter((o) => o.name && (o.choices?.length ?? 0) > 0)
+          .map((o) => ({
+            name: o.name!,
+            label: OPTION_LABELS[o.name!.toLowerCase()]?.[locale] ?? o.name!,
+            choices: (o.choices ?? [])
+              .filter((c) => c.value)
+              .map((c) => ({
+                value: c.value!,
+                label: COLORS[c.value!]?.[locale] ?? c.description ?? c.value!,
+                colors: COLORS[c.value!]?.c,
+                image: c.media?.items?.[0]?.image?.url ?? undefined,
+              })),
+          })),
+      };
+    })
+    .sort((a, b) => rankModel(a.slug) - rankModel(b.slug));
+}
+
+function rankModel(slug: string): number {
+  const i = Object.keys(MODEL_LABELS).indexOf(slug);
+  return i < 0 ? 99 : i;
 }
