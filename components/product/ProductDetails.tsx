@@ -11,6 +11,7 @@ type Ctx = {
   selected: Record<string, string>;
   setSelected: (next: Record<string, string>) => void;
   activeImages: Media[];
+  visibleOptions: ProductOption[];
 };
 
 const VariantCtx = createContext<Ctx | null>(null);
@@ -25,32 +26,61 @@ export function VariantProvider({
   options,
   productImages,
   choiceImages,
-  links,
+  combos,
   children,
 }: {
   options: ProductOption[];
   productImages: Media[];
   /** Per-choice image sets, keyed by choice value (e.g. "Jaune-Orange"). */
   choiceImages: Record<string, Media[]>;
-  /** Choice value → other options it forces (variants that only exist in one colour). */
-  links?: Record<string, Record<string, string>>;
+  /** Allowed combinations (values in option order). When set, a choice is only offered
+   *  if it fits the choices picked in the options before it; images may be keyed "a|b". */
+  combos?: string[][];
   children: React.ReactNode;
 }) {
+  const names = options.map((o) => o.name);
+  const fix = (sel: Record<string, string>) => {
+    if (!combos) return sel;
+    const out = { ...sel };
+    for (let k = 1; k < names.length; k++) {
+      const fits = (v: string) =>
+        combos.some((c) => c[k] === v && names.slice(0, k).every((n, i) => c[i] === out[n]));
+      if (!fits(out[names[k]])) {
+        const alt = combos.find((c) => names.slice(0, k).every((n, i) => c[i] === out[n]));
+        if (alt) out[names[k]] = alt[k];
+      }
+    }
+    return out;
+  };
   const [selected, setRaw] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
     for (const opt of options) {
       if (opt.choices[0]?.value) init[opt.name] = opt.choices[0].value;
     }
-    const first = Object.values(init)[0];
-    return first && links?.[first] ? { ...init, ...links[first] } : init;
+    return fix(init);
   });
-  const setSelected = (next: Record<string, string>) => {
-    const changed = Object.keys(next).find((k) => next[k] !== selected[k]);
-    const v = changed ? next[changed] : undefined;
-    setRaw(v && links?.[v] ? { ...next, ...links[v] } : next);
-  };
+  const setSelected = (next: Record<string, string>) => setRaw(fix(next));
+  const visibleOptions = useMemo<ProductOption[]>(
+    () =>
+      !combos
+        ? options
+        : options.map((o, k) =>
+            k === 0
+              ? o
+              : {
+                  ...o,
+                  choices: o.choices.filter((ch) =>
+                    combos.some((c) => c[k] === ch.value && names.slice(0, k).every((n, i) => c[i] === selected[n])),
+                  ),
+                },
+          ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [options, combos, selected],
+  );
 
   const activeImages = useMemo<Media[]>(() => {
+    const combo = choiceImages[names.map((n) => selected[n]).join('|')];
+    if (combo && combo.length > 0) return combo;
     for (const value of Object.values(selected)) {
       const imgs = choiceImages[value];
       if (imgs && imgs.length > 0) return imgs;
@@ -59,9 +89,9 @@ export function VariantProvider({
   }, [selected, choiceImages, productImages]);
 
   const value = useMemo<Ctx>(
-    () => ({ selected, setSelected, activeImages }),
+    () => ({ selected, setSelected, activeImages, visibleOptions }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [selected, activeImages],
+    [selected, activeImages, visibleOptions],
   );
 
   return <VariantCtx.Provider value={value}>{children}</VariantCtx.Provider>;
@@ -89,11 +119,12 @@ export function BuyBoxConnected({
     adding: string;
   };
 }) {
-  const { selected, setSelected } = useVariant();
+  const { selected, setSelected, visibleOptions } = useVariant();
+  void options;
   return (
     <ProductBuyBox
       productId={productId}
-      options={options}
+      options={visibleOptions}
       locale={locale}
       labels={labels}
       selected={selected}

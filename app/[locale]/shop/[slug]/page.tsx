@@ -155,32 +155,35 @@ export default async function ProductPage({
     }
   }
 
-  // Double Torx + coupe-ligne: each model exists in one colour (T30/T40 yellow-orange,
-  // T30/T45 red-green, read on the engravings). Picking one sets the other; gallery follows.
-  let links: Record<string, Record<string, string>> | undefined;
+  // Double Torx + coupe-ligne: T30/T40 in yellow-orange or red-green, T30/T45 in red-green
+  // only (T30/T45 yellow-orange no longer sold). Gallery follows the exact combination.
+  let combos: string[][] | undefined;
   if ((product.slug ?? '').normalize('NFC') === 'double-torx-coupe-ligne-ceramique') {
     const name = product.name ?? '';
     const d = '/dt-coupe';
     const M40 = 'T30/T40 + coupe-ligne', M45 = 'T30/T45 + coupe-ligne';
-    links = {
-      [M40]: { Couleur: 'Jaune-Orange' },
-      [M45]: { Couleur: 'Rouge-Vert' },
-      'Jaune-Orange': { 'Modèle': M40 },
-      'Rouge-Vert': { 'Modèle': M45 },
-    };
-    choiceImages['Jaune-Orange'] = [
+    const JO = 'Jaune-Orange', RV = 'Rouge-Vert';
+    combos = [[M40, JO], [M40, RV], [M45, RV]];
+    const coupe: Media = { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` };
+    const tourne: Media = { url: `${d}/demo-rotation.mp4`, alt: name, type: 'video', poster: `${d}/demo-rotation.jpg` };
+    for (const k of Object.keys(choiceImages)) delete choiceImages[k];
+    choiceImages[`${M40}|${JO}`] = [
       { url: `${d}/jaune-orange-1.jpg`, alt: `${name} – T30/T40 jaune / orange` },
-      { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` },
+      coupe,
       { url: `${d}/jaune-orange-2.jpg`, alt: `${name} – T30/T40 jaune / orange` },
       { url: `${d}/jaune-orange-dos.jpg`, alt: `${name} – T30/T40, encoche CUT` },
     ];
-    choiceImages['Rouge-Vert'] = [
-      { url: `${d}/vert-rouge-1.jpg`, alt: `${name} – T30/T45 rouge / vert` },
-      { url: `${d}/demo-rotation.mp4`, alt: name, type: 'video', poster: `${d}/demo-rotation.jpg` },
-      { url: `${d}/vert-rouge-2.jpg`, alt: `${name} – T30/T45 rouge / vert` },
-      { url: `${d}/demo-coupe.mp4`, alt: name, type: 'video', poster: `${d}/demo-coupe.jpg` },
+    choiceImages[`${M40}|${RV}`] = [
+      { url: `${d}/t40-rouge-vert.jpg`, alt: `${name} – T30/T40 rouge / vert` },
+      tourne,
+      coupe,
     ];
-    for (const k of Object.keys(choiceImages)) if (!['Jaune-Orange', 'Rouge-Vert'].includes(k)) delete choiceImages[k];
+    choiceImages[`${M45}|${RV}`] = [
+      { url: `${d}/vert-rouge-1.jpg`, alt: `${name} – T30/T45 rouge / vert` },
+      tourne,
+      { url: `${d}/vert-rouge-2.jpg`, alt: `${name} – T30/T45 rouge / vert` },
+      coupe,
+    ];
   }
 
   const seo = productMeta(locale, product.slug);
@@ -250,7 +253,7 @@ export default async function ProductPage({
           options={options}
           productImages={galleryImages}
           choiceImages={choiceImages}
-          links={links}
+          combos={combos}
         >
         <div className="grid md:grid-cols-2 gap-10 mb-16">
           <GalleryConnected productName={displayName} />
