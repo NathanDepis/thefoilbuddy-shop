@@ -182,7 +182,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
                     href={localeHref(locale, `/shop/${p.slug}`)}
                     className="group flex flex-col h-full rounded-2xl border border-white/10 bg-white/5 overflow-hidden hover:border-[#4DB8C7]/60 transition"
                   >
-                    <div className="relative aspect-square bg-white overflow-hidden">
+                    <div className="relative aspect-square sm:aspect-[16/11] bg-white overflow-hidden">
                       {p.media?.mainMedia?.image?.url && (
                         <img src={p.media.mainMedia.image.url} alt={p.name ?? ''} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                       )}
