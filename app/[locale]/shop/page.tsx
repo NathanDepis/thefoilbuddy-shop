@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { getWixClient } from '@/lib/wix-server';
 import { isLocale, t, localeHref, translateProductName, isNewProduct } from '@/lib/i18n';
 import { getReviewStats } from '@/lib/reviews';
-import { partnerExtra, preorderBadge } from '@/lib/partner-products';
+import { partnerExtra, preorderBadge, isPreorder } from '@/lib/partner-products';
 import ShopHeader from '@/components/ShopHeader';
 import Hero from '@/components/Hero';
 import FeaturesGrid from '@/components/FeaturesGrid';
@@ -86,7 +86,7 @@ export default async function ShopPage({
                           alt={p.name ?? ''}
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         />
-                        {partnerExtra(p.slug)?.preorderShipsFrom ? (
+                        {isPreorder(p.slug) ? (
                           <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-[#FFC937] text-[#0B3C5D] text-[11px] font-bold uppercase tracking-wider px-3 py-1">
                             {preorderBadge(locale)}
                           </span>
@@ -144,7 +144,7 @@ export default async function ShopPage({
                         {p.priceData?.formatted?.price ?? p.price?.formatted?.price}
                       </p>
                       <div className="mt-auto pt-4 flex items-center justify-between text-xs text-white/50">
-                        {partnerExtra(p.slug)?.preorderShipsFrom ? (
+                        {isPreorder(p.slug) ? (
                           <span className="inline-flex items-center gap-1 text-[#FFC937]">
                             {preorderBadge(locale)}
                           </span>

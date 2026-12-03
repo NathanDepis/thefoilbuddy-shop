@@ -4,7 +4,7 @@ import type {
   WixProductMedia,
   WixVariant,
 } from '@/lib/wix/client';
-import { partnerExtra } from '@/lib/partner-products';
+import { partnerExtra, isPreorder } from '@/lib/partner-products';
 
 const TITLE_MAX = 150;
 const DESCRIPTION_MAX = 5000;
@@ -87,7 +87,7 @@ function availability(
   product: WixProduct,
   variant?: WixVariant,
 ): 'in stock' | 'out of stock' | 'preorder' {
-  if (partnerExtra(product.slug)?.preorderShipsFrom) return 'preorder';
+  if (isPreorder(product.slug)) return 'preorder';
   const stock = variant?.stock ?? product.stock;
   if (stock?.inStock === false) return 'out of stock';
   if (stock?.inventoryStatus === 'OUT_OF_STOCK') return 'out of stock';

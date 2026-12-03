@@ -57,8 +57,25 @@ function formatShipDate(locale: Locale, iso: string): string {
   }).format(d);
 }
 
+/**
+ * Foil Buddy products on pre-order with no ship date yet (new tool series).
+ * Not partner products: they keep the tool blocks (Titan 2 warning, bundle promo).
+ */
+const PREORDER_NO_DATE = new Set<string>(['double-torx-coupe-ligne-ceramique']);
+
+/** True for any pre-order product (partner with a date, or Foil Buddy without date). */
+export function isPreorder(slug: string | null | undefined): boolean {
+  if (!slug) return false;
+  return Boolean(partnerExtra(slug)?.preorderShipsFrom) || PREORDER_NO_DATE.has(slug.normalize('NFC'));
+}
+
 /** "Précommande — expédition à partir du 20 décembre" / "Pre-order — ships from 20 December". */
 export function preorderLabel(locale: Locale, slug: string | null | undefined): string | undefined {
+  if (slug && PREORDER_NO_DATE.has(slug.normalize('NFC'))) {
+    return locale === 'fr'
+      ? 'Bientôt disponible — précommande, date d\'expédition à confirmer'
+      : 'Coming soon — pre-order, ship date to be confirmed';
+  }
   const iso = partnerExtra(slug)?.preorderShipsFrom;
   if (!iso) return undefined;
   const date = formatShipDate(locale, iso);
