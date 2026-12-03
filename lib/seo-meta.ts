@@ -38,7 +38,7 @@ export const PRODUCT_META: Record<Locale, Record<string, SeoMeta>> = {
     'double-torx-coupe-ligne-ceramique': {
       title: 'Double Torx T30/T40 + coupe-ligne céramique | Foil Buddy',
       description:
-        'Le tool foil qui flotte, avec coupe-ligne : Torx T30/T40 et lame céramique dans l’encoche CUT. Tient dans la combi. Précommande, 49 €.',
+        'Le tool foil qui flotte, avec coupe-ligne : Torx T30/T40 et lame céramique dans l’encoche CUT. Tient dans la combi. 49 €.',
     },
     'tool-titanium-torx-t30-t45-green-red': {
       title: 'Clé foil flottante titane Torx T30/T40 | Foil Buddy',
@@ -75,7 +75,7 @@ export const PRODUCT_META: Record<Locale, Record<string, SeoMeta>> = {
     'double-torx-coupe-ligne-ceramique': {
       title: 'Double Torx T30/T40 + ceramic line cutter | Foil Buddy',
       description:
-        'The floating foil tool, now with a line cutter: Torx T30/T40 and a ceramic blade in the CUT notch. Fits in your wetsuit. Pre-order, €49.',
+        'The floating foil tool, now with a line cutter: Torx T30/T40 and a ceramic blade in the CUT notch. Fits in your wetsuit. €49.',
     },
     'tool-titanium-torx-t30-t45-green-red': {
       title: 'Floating titanium foil tool Torx T30/T40 | Foil Buddy',

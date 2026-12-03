@@ -57,9 +57,37 @@ export default async function Landing({ locale }: { locale: Locale }) {
             <p className="text-lg sm:text-xl text-white/75 leading-relaxed">
               {d.subtitle}
             </p>
-            <div className="mt-8">
-              <StoreBadges locale={locale} />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href={localeHref(locale, '/shop')}
+                className="inline-flex items-center gap-2 rounded-full bg-[#9ED63A] text-[#0B3C5D] font-semibold px-7 py-3.5 hover:shadow-[0_0_24px_rgba(158,214,58,0.4)] transition"
+              >
+                {d.ctaShop}
+              </Link>
+              <Link
+                href={localeHref(locale, '/app')}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 text-white px-6 py-3.5 hover:bg-white/10 transition"
+              >
+                {d.ctaApp}
+              </Link>
             </div>
+          </div>
+        </section>
+
+        {/* ====== RANGE ====== */}
+        <section className="mb-8" aria-label={d.range.title}>
+          <h2 className="text-xs uppercase tracking-[0.2em] text-white/50 mb-4">{d.range.title}</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {d.range.items.map((it) => (
+              <Link
+                key={it.href}
+                href={localeHref(locale, it.href)}
+                className="rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-[#4DB8C7]/50 hover:bg-white/[0.07] transition"
+              >
+                <span className="block font-semibold text-white">{it.label}</span>
+                <span className="block mt-1 text-sm text-white/60 leading-snug">{it.sub}</span>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -71,8 +99,8 @@ export default async function Landing({ locale }: { locale: Locale }) {
               <path key="t" d="M12 2L4 7v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V7l-8-5z M9 12l2 2 4-4" />,
               // bayonne = pin
               <path key="b" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />,
-              // community = users
-              <path key="c" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />,
+              // free shipping = truck
+              <path key="s" d="M1 3h15v13H1z M16 8h4l3 3v5h-7z M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
             ];
             return (
               <span

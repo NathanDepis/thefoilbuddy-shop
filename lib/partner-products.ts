@@ -61,7 +61,7 @@ function formatShipDate(locale: Locale, iso: string): string {
  * Foil Buddy products on pre-order with no ship date yet (new tool series).
  * Not partner products: they keep the tool blocks (Titan 2 warning, bundle promo).
  */
-const PREORDER_NO_DATE = new Set<string>(['double-torx-coupe-ligne-ceramique']);
+const PREORDER_NO_DATE = new Set<string>([]);
 
 /** True for any pre-order product (partner with a date, or Foil Buddy without date). */
 export function isPreorder(slug: string | null | undefined): boolean {

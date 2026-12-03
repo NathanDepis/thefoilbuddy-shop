@@ -13,6 +13,9 @@ type Dict = {
     title: string;
     subtitle: string;
     trustBar: string[];
+    ctaShop: string;
+    ctaApp: string;
+    range: { title: string; items: { label: string; sub: string; href: string }[] };
     chooseTitle: string;
     app: {
       kicker: string;
@@ -122,10 +125,21 @@ const en: Dict = {
   nav: { shop: 'Shop', app: 'App', cart: 'Cart' },
   landing: {
     eyebrow: 'Made by wingfoilers, for wingfoilers',
-    title: 'Everything you need to ride longer.',
+    title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
-      'A live community for spots and conditions — and the titanium tools you bring with you on the water. One brand, two essentials.',
-    trustBar: ['Titanium Grade 5', 'Handcrafted in Bayonne', 'Community-driven'],
+      'The floating titanium tool that tunes your foil without leaving the spot. Around it, a small range tested in session: ceramic line cutter, leash, waterproof pouch, Mouthmount. And the free app that debriefs every session.',
+    trustBar: ['Titanium Grade 5', 'Designed in Bayonne', 'Free shipping in France'],
+    ctaShop: 'Shop the range',
+    ctaApp: 'Discover the free app',
+    range: {
+      title: 'The range',
+      items: [
+        { label: 'Foil Buddy tools', sub: 'Titanium, floating, now with a line cutter', href: '/shop' },
+        { label: 'Lotura leash', sub: 'By Dortokai', href: '/shop/leash-foil-lotura-dortokai' },
+        { label: 'Pouch and Mouthmount', sub: 'By A3D Sport', href: '/shop/pochette-etanche-a3d-sport' },
+        { label: 'The app', sub: 'Free: AI coach, GPS, video editor', href: '/app' },
+      ],
+    },
     chooseTitle: 'Pick your entry point',
     app: {
       kicker: 'The App',
@@ -187,10 +201,10 @@ const en: Dict = {
   },
   hero: {
     eyebrow: 'Made for wingfoilers, by wingfoilers',
-    title: 'The only tool you can take with you on the water.',
+    title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
-      'Titanium grade 5. Unsinkable. Pocket-sized. Stop losing time and tools — adjust your foil in seconds, without leaving the spot.',
-    cta: 'Shop now',
+      'Grade 5 titanium, unsinkable, pocket-sized: tune your foil in seconds without leaving the spot. Now with a ceramic line cutter, plus a leash, a waterproof pouch and a Mouthmount picked for foilers.',
+    cta: 'Shop the range',
     secondaryCta: 'How it works',
   },
   features: {
@@ -296,10 +310,21 @@ const fr: Dict = {
   nav: { shop: 'Boutique', app: 'App', cart: 'Panier' },
   landing: {
     eyebrow: 'Conçu par des wingfoilers, pour les wingfoilers',
-    title: 'Tout ce qu\'il te faut pour rider plus longtemps.',
+    title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
-      'Une communauté live pour les spots et les conditions — et les outils en titane que tu emmènes sur l\'eau. Une marque, deux essentiels.',
-    trustBar: ['Titane Grade 5', 'Conçu à Bayonne', 'Porté par la communauté'],
+      'L\'outil en titane qui flotte et règle ton foil sans quitter le spot. Autour de lui, une petite gamme testée en session : coupe-ligne céramique, leash, pochette étanche, Mouthmount. Et l\'app gratuite qui débriefe chaque session.',
+    trustBar: ['Titane Grade 5', 'Conçu à Bayonne', 'Livraison offerte en France'],
+    ctaShop: 'Voir la gamme',
+    ctaApp: 'Découvrir l\'app gratuite',
+    range: {
+      title: 'La gamme',
+      items: [
+        { label: 'Outils Foil Buddy', sub: 'Titane, flottants, désormais avec coupe-ligne', href: '/shop' },
+        { label: 'Leash Lotura', sub: 'Par Dortokai', href: '/shop/leash-foil-lotura-dortokai' },
+        { label: 'Pochette et Mouthmount', sub: 'Par A3D Sport', href: '/shop/pochette-etanche-a3d-sport' },
+        { label: 'L\'app', sub: 'Gratuite : coach IA, GPS, monteur vidéo', href: '/app' },
+      ],
+    },
     chooseTitle: 'Choisis ton point d\'entrée',
     app: {
       kicker: 'L\'App',
@@ -361,10 +386,10 @@ const fr: Dict = {
   },
   hero: {
     eyebrow: 'Conçu par des wingfoilers, pour les wingfoilers',
-    title: 'Le seul outil que tu peux amener avec toi sur l\'eau.',
+    title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
-      'Titane grade 5. Insubmersible. Format poche. Arrête de perdre du temps et tes outils — règle ton foil en quelques secondes, sans quitter le spot.',
-    cta: 'Je découvre',
+      'Titane grade 5, insubmersible, format poche : règle ton foil en quelques secondes sans quitter le spot. Désormais avec coupe-ligne céramique, et un leash, une pochette étanche et un Mouthmount choisis pour les foilers.',
+    cta: 'Voir la gamme',
     secondaryCta: 'Comment ça marche',
   },
   features: {
@@ -579,7 +604,6 @@ const PRODUCT_DESCRIPTION_OVERRIDES: Record<Locale, Record<string, string>> = {
       '<p>&nbsp;</p>' +
       '<p>T30 / T40&nbsp;&nbsp; F-One, Armstrong, Sabfoil, Takuma, etc.<br>T30 / T45&nbsp;&nbsp; Duotone, AFS, Sroka, Indiana.</p>',
     'double-torx-coupe-ligne-ceramique':
-      '<p><strong>Bientôt disponible — précommande, date d\'expédition à confirmer.</strong></p>' +
       '<p>Le seul outil qu\'il te faut sur l\'eau, maintenant avec un coupe-ligne.</p>' +
       '<p>La dernière version du Foil Buddy : le Double Torx que tu connais, avec une encoche CUT et une lame céramique intégrée. Tu règles ton foil, et si tu restes accroché, tu glisses la ligne dans l\'encoche CUT pour la couper.</p>' +
       '<ul>' +
