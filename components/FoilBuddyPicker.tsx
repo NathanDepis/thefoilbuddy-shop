@@ -60,6 +60,7 @@ export default function FoilBuddyPicker({ models, locale, L }: { models: PickerM
       image = c.image;
       break;
     }
+    if (c && o.choices.some((x) => x.image)) break; // choice without photo: keep the main one
   }
 
   const pill = (active: boolean) =>
@@ -70,7 +71,7 @@ export default function FoilBuddyPicker({ models, locale, L }: { models: PickerM
     }`;
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.05] p-4 sm:p-6 grid md:grid-cols-[minmax(0,380px)_1fr] gap-4 md:gap-8">
+    <div className="rounded-3xl border border-white/10 bg-white/[0.05] p-4 sm:p-6 grid md:grid-cols-[minmax(0,300px)_1fr] gap-4 md:gap-8">
       <div className="flex gap-4 items-center md:block">
         <Link
           href={m.href}

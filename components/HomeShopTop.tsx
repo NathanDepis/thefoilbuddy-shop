@@ -293,7 +293,11 @@ function buildModels(tools: P[], locale: Locale): (PickerModel & { priceValue: n
                 value: c.value!,
                 label: COLORS[c.value!]?.[locale] ?? c.description ?? c.value!,
                 colors: COLORS[c.value!]?.c,
-                image: c.media?.items?.[0]?.image?.url ?? undefined,
+                // Wix's red-green T30/T40 choice photo is a lifestyle shot (glass of water): keep the clean main photo.
+                image:
+                  slug === 'tool-titanium-torx-t30-t45-green-red' && c.value === 'Rouge-Vert'
+                    ? undefined
+                    : c.media?.items?.[0]?.image?.url ?? undefined,
               })),
           })),
       };
