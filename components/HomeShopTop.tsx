@@ -184,7 +184,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
                   >
                     <div className="relative aspect-square sm:aspect-[16/11] bg-white overflow-hidden">
                       {p.media?.mainMedia?.image?.url && (
-                        <img src={p.media.mainMedia.image.url} alt={p.name ?? ''} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                        <img src={p.media.mainMedia.image.url} alt={p.name ?? ''} className="w-full h-full object-cover sm:object-contain group-hover:scale-105 transition duration-500" />
                       )}
                       <span
                         className={`absolute top-2 left-2 rounded-full text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 ${
@@ -195,7 +195,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
                       </span>
                     </div>
                     <div className="p-3 flex-1 flex flex-col">
-                      <h3 className="text-sm font-semibold text-white leading-snug line-clamp-2 min-h-[2.5em]">
+                      <h3 className="text-sm font-semibold text-white leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-0">
                         {translateProductName(locale, p.slug ?? undefined, p.name ?? undefined) ?? p.name}
                       </h3>
                       {extra && <p className="text-[11px] text-white/50 mt-0.5 line-clamp-1">{extra.byline[locale]}</p>}
