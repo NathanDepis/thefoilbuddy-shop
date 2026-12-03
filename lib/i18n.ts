@@ -494,6 +494,9 @@ const PRODUCT_NAME_OVERRIDES: Record<Locale, Record<string, string>> = {
     'outil-flottant-coupe-ligne-cl%C3%A9-torx-t45':
       'Clé Torx Flottante + Coupe-ligne',
     // The 2 Foil Buddy SKUs keep their branded names on the prod FR site.
+    'leash-foil-lotura-dortokai': 'Leash foil Lotura',
+    'pochette-etanche-a3d-sport': 'Pochette étanche A3D Sport',
+    'mouthmount-a3d-sport': 'Mouthmount A3D Sport',
   },
 };
 
@@ -512,9 +515,42 @@ export function translateProductName(
  * Keep the HTML structure matching what Wix ships so the prose class styles
  * (prose-invert, bullets, spacing) continue to work.
  */
+const PREORDER_FR =
+  '<p><strong>Précommande : expédition à partir du 20 décembre 2026.</strong></p>';
+
 const PRODUCT_DESCRIPTION_OVERRIDES: Record<Locale, Record<string, string>> = {
   en: {},
   fr: {
+    'leash-foil-lotura-dortokai':
+      '<p>By Dortokai, petite boutique basque : <a href="https://dortokai.eu/" target="_blank" rel="noopener">dortokai.eu</a></p>' +
+      '<p>Un leash pensé pour le foil, pas adapté d\'un leash de surf. Court (125 cm, 165 cm étiré), plat (1,5 cm), sans aucune pièce en métal ni en plastique. Il traîne moins, ne prend pas l\'eau et se fait oublier sous le pied.</p>' +
+      '<ul>' +
+      '<li><p>Court : 125 cm, il ne s\'emmêle pas dans ton foil quand tu attends au pic.</p></li>' +
+      '<li><p>Plat : au takeoff comme en pumping, s\'il glisse sous tes pieds, tu ne le sens pas.</p></li>' +
+      '<li><p>Sans maintenance : textile de bout en bout. Pas de mousqueton, pas de boucle plastique, pas de clip, rien qui rouille.</p></li>' +
+      '<li><p>Extensible jusqu\'à 165 cm : au-delà, c\'est la gaine extérieure qui encaisse, ta planche ne te revient pas dessus comme un lance-pierre.</p></li>' +
+      '<li><p>Léger : même poids sec ou mouillé.</p></li>' +
+      '</ul>' +
+      '<p>Longueur 125 cm, extension maximale 165 cm, largeur 1,5 cm. Côté planche : boucle. Côté rider : manchon de cheville. Coutures renforcées (bartack). Pour le prone et le SUP foil, en petites et moyennes vagues.</p>',
+    'pochette-etanche-a3d-sport':
+      PREORDER_FR +
+      '<p>By A3D Sport, marque française d\'accessoires foil.</p>' +
+      '<p>Garde tes essentiels au sec et toujours à portée de main. Cette pochette étanche protège ton téléphone, tes papiers, tes clés et tes petits objets grâce à une fermeture sécurisée, déjà éprouvée sur les kits de survie A3D.</p>' +
+      '<ul>' +
+      '<li><p>Bandoulière élastique et confortable, qui la maintient en place.</p></li>' +
+      '<li><p>Fenêtre transparente au dos : tu utilises l\'appareil photo de ton téléphone sans le sortir.</p></li>' +
+      '<li><p>Pratique et résistante : l\'indispensable pour tes sessions sur l\'eau.</p></li>' +
+      '</ul>',
+    'mouthmount-a3d-sport':
+      PREORDER_FR +
+      '<p>By A3D Sport, marque française d\'accessoires foil.</p>' +
+      '<p>Un support de caméra tenu en bouche pour filmer à la première personne : le point de vue le plus immersif sur l\'eau.</p>' +
+      '<ul>' +
+      '<li><p>Embout en plastique souple : confortable, sans risque de blessure.</p></li>' +
+      '<li><p>Idéal avec une caméra 360°.</p></li>' +
+      '<li><p>Fourni avec une vis rapide et son leash tour de cou.</p></li>' +
+      '</ul>' +
+      '<p>Fixation type GoPro. Caméras Insta360 / DJI : adaptateur nécessaire (non inclus).</p>',
     'tool-titanium-torx-t30-t45-yellow-orange':
       '<p>Le seul outil qu\'il te faut sur l\'eau.</p>' +
       '<p>Arrête de perdre du temps et tes outils. Le Foil Buddy est l\'accessoire 2-en-1 ultime, pensé pour des ajustements rapides sans quitter le spot.</p>' +
@@ -581,6 +617,7 @@ export function translateProductDescription(
 /** Slugs flagged as "new" — surface a badge on the card and product page. */
 const NEW_PRODUCT_SLUGS = new Set<string>([
   'outil-flottant-coupe-ligne-clé-torx-t45',
+  'leash-foil-lotura-dortokai',
 ]);
 
 export function isNewProduct(slug: string | undefined): boolean {

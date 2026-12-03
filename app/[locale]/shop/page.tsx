@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { getWixClient } from '@/lib/wix-server';
 import { isLocale, t, localeHref, translateProductName, isNewProduct } from '@/lib/i18n';
 import { getReviewStats } from '@/lib/reviews';
+import { partnerExtra, preorderBadge } from '@/lib/partner-products';
 import ShopHeader from '@/components/ShopHeader';
 import Hero from '@/components/Hero';
 import FeaturesGrid from '@/components/FeaturesGrid';
@@ -80,7 +81,11 @@ export default async function ShopPage({
                           alt={p.name ?? ''}
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                         />
-                        {isNewProduct(p.slug) && (
+                        {partnerExtra(p.slug)?.preorderShipsFrom ? (
+                          <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-[#FFC937] text-[#0B3C5D] text-[11px] font-bold uppercase tracking-wider px-3 py-1">
+                            {preorderBadge(locale)}
+                          </span>
+                        ) : isNewProduct(p.slug) && (
                           <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A] text-[#0B3C5D] text-[11px] font-bold uppercase tracking-wider px-3 py-1 shadow-[0_0_16px_rgba(158,214,58,0.5)]">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#0B3C5D] animate-pulse" />
                             {d.shop.newBadge}
@@ -92,6 +97,9 @@ export default async function ShopPage({
                       <h3 className="text-lg font-semibold text-white group-hover:text-[#4DB8C7] transition">
                         {translateProductName(locale, p.slug, p.name) ?? p.name}
                       </h3>
+                      {partnerExtra(p.slug) && (
+                        <p className="text-xs text-white/50 mt-0.5">{partnerExtra(p.slug)!.byline[locale]}</p>
+                      )}
                       {(() => {
                         const stats = getReviewStats(p.slug);
                         if (stats.count === 0) return null;
@@ -131,10 +139,16 @@ export default async function ShopPage({
                         {p.priceData?.formatted?.price ?? p.price?.formatted?.price}
                       </p>
                       <div className="mt-auto pt-4 flex items-center justify-between text-xs text-white/50">
-                        <span className="inline-flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A]" />
-                          {d.product.stock}
-                        </span>
+                        {partnerExtra(p.slug)?.preorderShipsFrom ? (
+                          <span className="inline-flex items-center gap-1 text-[#FFC937]">
+                            {preorderBadge(locale)}
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A]" />
+                            {d.product.stock}
+                          </span>
+                        )}
                         <span className="text-[#4DB8C7] font-medium group-hover:translate-x-0.5 transition">
                           {d.shop.viewDetails} →
                         </span>

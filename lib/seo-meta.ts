@@ -50,6 +50,21 @@ export const PRODUCT_META: Record<Locale, Record<string, SeoMeta>> = {
       description:
         'Clé Torx T45 et coupe-ligne en un seul outil flottant : règle ton foil, coupe-ligne intégré, titane qui ne rouille pas. 34,95 €.',
     },
+    'leash-foil-lotura-dortokai': {
+      title: 'Leash foil Lotura 100 % textile by Dortokai | Foil Buddy',
+      description:
+        'Leash de surf foil court (125 cm) et plat, sans métal ni plastique, conçu au Pays basque par Dortokai. Prone et SUP foil. 29 €.',
+    },
+    'pochette-etanche-a3d-sport': {
+      title: 'Pochette étanche téléphone A3D Sport | Foil Buddy',
+      description:
+        'Pochette étanche à bandoulière pour téléphone, clés et papiers, avec fenêtre photo au dos. Par A3D Sport. Précommande, 39 €.',
+    },
+    'mouthmount-a3d-sport': {
+      title: 'Mouthmount A3D Sport : support caméra en bouche | Foil Buddy',
+      description:
+        'Support de caméra tenu en bouche pour filmer ton foil à la première personne, embout souple, idéal caméra 360°. Précommande, 29 €.',
+    },
   },
   en: {
     'tool-titanium-torx-t30-t45-green-red': {
@@ -66,6 +81,21 @@ export const PRODUCT_META: Record<Locale, Record<string, SeoMeta>> = {
       title: 'Floating Torx T45 key + line cutter for foil | Foil Buddy',
       description:
         'Torx T45 key and line cutter in one floating tool: adjust your foil, built-in line cutter, rust-proof titanium. €34.95.',
+    },
+    'leash-foil-lotura-dortokai': {
+      title: 'Lotura foil leash, 100% textile, by Dortokai | Foil Buddy',
+      description:
+        'Short (125 cm), flat surf foil leash with no metal or plastic parts, designed in the Basque Country by Dortokai. Prone and SUP foil. €29.',
+    },
+    'pochette-etanche-a3d-sport': {
+      title: 'A3D Sport waterproof phone pouch | Foil Buddy',
+      description:
+        'Waterproof shoulder pouch for your phone, keys and papers, with a camera window on the back. By A3D Sport. Pre-order, €39.',
+    },
+    'mouthmount-a3d-sport': {
+      title: 'A3D Sport Mouthmount: mouth camera mount | Foil Buddy',
+      description:
+        'Camera mount held in your mouth to film your foiling in first person. Soft mouthpiece, ideal with a 360 camera. Pre-order, €29.',
     },
   },
 };

@@ -4,6 +4,7 @@ import type {
   WixProductMedia,
   WixVariant,
 } from '@/lib/wix/client';
+import { partnerExtra } from '@/lib/partner-products';
 
 const TITLE_MAX = 150;
 const DESCRIPTION_MAX = 5000;
@@ -85,7 +86,8 @@ function collectImages(media: WixProductMedia | undefined): string[] {
 function availability(
   product: WixProduct,
   variant?: WixVariant,
-): 'in stock' | 'out of stock' {
+): 'in stock' | 'out of stock' | 'preorder' {
+  if (partnerExtra(product.slug)?.preorderShipsFrom) return 'preorder';
   const stock = variant?.stock ?? product.stock;
   if (stock?.inStock === false) return 'out of stock';
   if (stock?.inventoryStatus === 'OUT_OF_STOCK') return 'out of stock';
@@ -133,7 +135,7 @@ type Item = {
   link: string;
   imageLink?: string;
   additionalImages: string[];
-  availability: 'in stock' | 'out of stock';
+  availability: 'in stock' | 'out of stock' | 'preorder';
   quantity: number;
   price?: string;
   salePrice?: string;
@@ -213,7 +215,7 @@ export function mapVariantsToItems(
         imageLink: productImages[0],
         additionalImages: productImages.slice(1, 1 + ADDITIONAL_IMAGE_MAX),
         availability: avail,
-        quantity: resolveQuantity(product, undefined, avail === 'in stock'),
+        quantity: resolveQuantity(product, undefined, avail !== 'out of stock'),
         price,
         salePrice,
         brand,
@@ -240,7 +242,7 @@ export function mapVariantsToItems(
       imageLink: images[0],
       additionalImages: images.slice(1, 1 + ADDITIONAL_IMAGE_MAX),
       availability: avail,
-      quantity: resolveQuantity(product, v, avail === 'in stock'),
+      quantity: resolveQuantity(product, v, avail !== 'out of stock'),
       price,
       salePrice,
       brand,

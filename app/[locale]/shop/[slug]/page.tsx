@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 import VideoTestimonials from '@/components/VideoTestimonials';
 import ProductReviews from '@/components/product/ProductReviews';
 import { getReviewStats } from '@/lib/reviews';
+import { partnerExtra, preorderLabel, preorderBadge } from '@/lib/partner-products';
 import { type ProductOption } from '@/components/product/ProductBuyBox';
 import {
   VariantProvider,
@@ -56,6 +57,8 @@ export default async function ProductPage({
   });
   if (!product || !product._id) notFound();
 
+  const partner = partnerExtra(product.slug);
+  const preorder = preorderLabel(locale, product.slug);
   const displayName =
     translateProductName(locale, product.slug, product.name) ?? product.name ?? '';
   const price =
@@ -147,8 +150,8 @@ export default async function ProductPage({
       .map((m) => (m.url.startsWith('http') ? m.url : `${SITE_URL}${m.url}`))
       .slice(0, 6),
     sku: product.sku || product._id,
-    brand: { '@type': 'Brand', name: 'The Foil Buddy' },
-    material: 'Titanium',
+    brand: { '@type': 'Brand', name: partner?.brand ?? 'The Foil Buddy' },
+    ...(!partner && { material: 'Titanium' }),
     url: productUrl,
     ...(product.priceData?.price != null && {
       offers: {
@@ -156,8 +159,10 @@ export default async function ProductPage({
         url: productUrl,
         price: product.priceData.price.toFixed(2),
         priceCurrency: product.priceData.currency ?? 'EUR',
-        availability:
-          product.stock?.inStock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+        availability: preorder
+          ? 'https://schema.org/PreOrder'
+          : product.stock?.inStock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+        ...(partner?.preorderShipsFrom && { availabilityStarts: partner.preorderShipsFrom }),
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@type': 'Organization', name: 'The Foil Buddy' },
         hasMerchantReturnPolicy: {
@@ -204,7 +209,11 @@ export default async function ProductPage({
           <GalleryConnected productName={displayName} />
 
           <div>
-            {isNewProduct(product.slug) && (
+            {preorder ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFC937] text-[#0B3C5D] text-[11px] font-bold uppercase tracking-wider px-3 py-1 mb-3">
+                {preorderBadge(locale)}
+              </span>
+            ) : isNewProduct(product.slug) && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A] text-[#0B3C5D] text-[11px] font-bold uppercase tracking-wider px-3 py-1 shadow-[0_0_16px_rgba(158,214,58,0.5)] mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0B3C5D] animate-pulse" />
                 {d.shop.newBadge}
@@ -213,6 +222,18 @@ export default async function ProductPage({
             <h1 className="text-3xl sm:text-4xl font-bold leading-tight">
               {displayName}
             </h1>
+            {partner && (
+              <p className="mt-2 text-sm text-white/70">
+                <a
+                  href={partner.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition"
+                >
+                  {partner.byline[locale]}
+                </a>
+              </p>
+            )}
             {(() => {
               const stats = getReviewStats(product.slug);
               if (stats.count === 0) return null;
@@ -253,16 +274,21 @@ export default async function ProductPage({
             })()}
             <div className="flex items-center gap-3 mt-3 mb-6">
               <p className="text-3xl font-bold text-[#4DB8C7]">{price}</p>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A]/15 text-[#9ED63A] text-xs font-semibold px-2.5 py-1 border border-[#9ED63A]/30">
+              {!partner && <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A]/15 text-[#9ED63A] text-xs font-semibold px-2.5 py-1 border border-[#9ED63A]/30">
                 {d.shop.bundlePromo}
-              </span>
+              </span>}
             </div>
 
+            {preorder && (
+              <div className="mb-4 rounded-xl border border-[#FFC937]/40 bg-[#FFC937]/10 px-4 py-3 text-sm font-semibold text-[#FFC937]">
+                {preorder}
+              </div>
+            )}
             <div className="flex items-center gap-4 mb-6 text-sm">
-              <span className="inline-flex items-center gap-1.5 text-white/80">
+              {!preorder && <span className="inline-flex items-center gap-1.5 text-white/80">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A]" />
                 {d.product.stock}
-              </span>
+              </span>}
               <span className="inline-flex items-center gap-1.5 text-white/60">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <rect x="1" y="3" width="15" height="13" />
@@ -287,11 +313,11 @@ export default async function ProductPage({
               }}
             />
 
-            <div className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/10 backdrop-blur p-5">
+            {!partner && <div className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/10 backdrop-blur p-5">
               <p className="text-sm text-amber-200 leading-relaxed">
                 {d.product.titanWarning}
               </p>
-            </div>
+            </div>}
 
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-5">
               <div className="flex items-start gap-3">
