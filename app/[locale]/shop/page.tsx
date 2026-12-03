@@ -8,6 +8,7 @@ import { getWixClient } from '@/lib/wix-server';
 import { isLocale, t, localeHref, translateProductName, isNewProduct } from '@/lib/i18n';
 import { getReviewStats } from '@/lib/reviews';
 import { partnerExtra, preorderBadge, isPreorder } from '@/lib/partner-products';
+import { sortCatalog } from '@/lib/catalog-order';
 import ShopHeader from '@/components/ShopHeader';
 import Hero from '@/components/Hero';
 import FeaturesGrid from '@/components/FeaturesGrid';
@@ -34,7 +35,7 @@ export default async function ShopPage({
 
   const { client } = await getWixClient(locale);
   const res = await client.products.queryProducts().find();
-  const items = res.items ?? [];
+  const items = sortCatalog(res.items ?? []);
 
   return (
     <main className="min-h-screen bg-[#091E2C] text-white">
@@ -43,18 +44,14 @@ export default async function ShopPage({
 
         <Hero locale={locale} />
 
-        <FeaturesGrid locale={locale} />
-
-        <Comparison locale={locale} />
-
         <section id="products" className="mb-16 scroll-mt-24">
-          <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
+          <div className="flex items-end justify-between flex-wrap gap-3 mb-5">
             <div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-white">
                 {d.shop.title}
               </h2>
               <p className="text-white/60 mt-1">{d.shop.subtitle}</p>
-              <p className="text-white/60 mt-1 text-sm">
+              <p className="hidden sm:block text-white/60 mt-1 text-sm">
                 {locale === 'fr'
                   ? "La pochette étanche et le Mouthmount A3D vont avec l'app TheFoilBuddy : ton téléphone enregistre ta session au GPS, ta caméra la filme, l'app en fait un clip calé sur ta vitesse."
                   : 'The A3D waterproof pouch and Mouthmount go with the TheFoilBuddy app: your phone records your session with GPS, your camera films it, the app turns it into a clip synced with your speed.'}
@@ -165,6 +162,10 @@ export default async function ShopPage({
             </ul>
           )}
         </section>
+
+        <FeaturesGrid locale={locale} />
+
+        <Comparison locale={locale} />
 
         <VideoTestimonials locale={locale} />
 

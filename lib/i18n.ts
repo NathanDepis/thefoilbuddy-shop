@@ -128,7 +128,7 @@ const en: Dict = {
     title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
       'The floating titanium tool that tunes your foil without leaving the spot. Around it, a small range tested in session: ceramic line cutter, leash, waterproof pouch, Mouthmount. And the free app that debriefs every session.',
-    trustBar: ['Titanium Grade 5', 'Designed in Bayonne', 'Free shipping in France'],
+    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in Bayonne', 'Free shipping in France'],
     ctaShop: 'Shop the range',
     ctaApp: 'Discover the free app',
     range: {
@@ -184,7 +184,7 @@ const en: Dict = {
       },
     },
     community: {
-      title: 'Made in Bayonne, shared with the community',
+      title: 'Designed and made in Bayonne, shared with the community',
       workshopCaption:
         'Every tool is 3D-printed and assembled by Florian Thomar in Bayonne, seasoned machinist and co-inventor of the FoilBuddy.',
       workshopTag: 'Workshop',
@@ -200,7 +200,7 @@ const en: Dict = {
     },
   },
   hero: {
-    eyebrow: 'Made for wingfoilers, by wingfoilers',
+    eyebrow: 'Over 1,000 sold · Designed and made in Bayonne',
     title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
       'Grade 5 titanium, unsinkable, pocket-sized: tune your foil in seconds without leaving the spot. Now with a ceramic line cutter, plus a leash, a waterproof pouch and a Mouthmount picked for foilers.',
@@ -313,7 +313,7 @@ const fr: Dict = {
     title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
       'L\'outil en titane qui flotte et règle ton foil sans quitter le spot. Autour de lui, une petite gamme testée en session : coupe-ligne céramique, leash, pochette étanche, Mouthmount. Et l\'app gratuite qui débriefe chaque session.',
-    trustBar: ['Titane Grade 5', 'Conçu à Bayonne', 'Livraison offerte en France'],
+    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué à Bayonne', 'Livraison offerte en France'],
     ctaShop: 'Voir la gamme',
     ctaApp: 'Découvrir l\'app gratuite',
     range: {
@@ -369,7 +369,7 @@ const fr: Dict = {
       },
     },
     community: {
-      title: 'Conçu à Bayonne, partagé avec la communauté',
+      title: 'Conçu et fabriqué à Bayonne, partagé avec la communauté',
       workshopCaption:
         'Tous les tools sont imprimés et montés par Florian Thomar à Bayonne, usineur chevronné et co-inventeur du FoilBuddy.',
       workshopTag: 'Atelier',
@@ -385,7 +385,7 @@ const fr: Dict = {
     },
   },
   hero: {
-    eyebrow: 'Conçu par des wingfoilers, pour les wingfoilers',
+    eyebrow: 'Plus de 1000 vendus · Conçu et fabriqué à Bayonne',
     title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
       'Titane grade 5, insubmersible, format poche : règle ton foil en quelques secondes sans quitter le spot. Désormais avec coupe-ligne céramique, et un leash, une pochette étanche et un Mouthmount choisis pour les foilers.',
@@ -656,9 +656,12 @@ export function translateProductDescription(
 
 /** Slugs flagged as "new" — surface a badge on the card and product page. */
 const NEW_PRODUCT_SLUGS = new Set<string>([
-  'outil-flottant-coupe-ligne-clé-torx-t45',
+  'double-torx-coupe-ligne-ceramique',
   'leash-foil-lotura-dortokai',
 ]);
+
+/** The product pushed first everywhere (home hero, top of the shop grid). */
+export const FEATURED_PRODUCT_SLUG = 'double-torx-coupe-ligne-ceramique';
 
 export function isNewProduct(slug: string | undefined): boolean {
   if (!slug) return false;

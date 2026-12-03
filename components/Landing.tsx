@@ -7,6 +7,7 @@ import Footer from './Footer';
 import GrainOverlay from './GrainOverlay';
 import StoreBadges from './StoreBadges';
 import AppJsonLd from './AppJsonLd';
+import HomeShopTop from './HomeShopTop';
 import { appPageT } from '@/lib/app-page-i18n';
 import { SITE_URL } from '@/lib/seo';
 
@@ -26,53 +27,7 @@ export default async function Landing({ locale }: { locale: Locale }) {
       <div className="relative z-[2] max-w-6xl mx-auto px-4 sm:px-8">
         <ShopHeader locale={locale} />
 
-        {/* ====== HERO ====== */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0B3C5D] via-[#091E2C] to-[#041320] p-8 sm:p-16 mb-10">
-          <Image
-            src="/logo-hd.png"
-            alt="The Foil Buddy"
-            width={512}
-            height={512}
-            priority
-            quality={95}
-            className="absolute right-6 top-1/2 -translate-y-1/2 w-44 h-44 sm:w-64 sm:h-64 lg:w-80 lg:h-80 object-contain pointer-events-none opacity-95 hidden md:block"
-          />
-          <div
-            className="absolute -top-20 -right-20 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
-            style={{ background: 'radial-gradient(circle, #4DB8C7 0%, transparent 70%)' }}
-          />
-          <div
-            className="absolute -bottom-32 -left-20 w-[400px] h-[400px] rounded-full opacity-15 blur-3xl pointer-events-none"
-            style={{ background: 'radial-gradient(circle, #9ED63A 0%, transparent 70%)' }}
-          />
-
-          <div className="relative max-w-3xl md:max-w-[55%] lg:max-w-[55%]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#4DB8C7]/40 bg-[#4DB8C7]/10 px-3 py-1 text-xs uppercase tracking-widest text-[#4DB8C7] mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4DB8C7] animate-pulse" />
-              {d.eyebrow}
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-bold leading-[1.05] tracking-tight text-white mb-5">
-              {d.title}
-            </h1>
-            <p className="text-lg sm:text-xl text-white/75 leading-relaxed">
-              {d.subtitle}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={localeHref(locale, '/shop')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#9ED63A] text-[#0B3C5D] font-semibold px-7 py-3.5 hover:shadow-[0_0_24px_rgba(158,214,58,0.4)] transition"
-              >
-                {d.ctaShop}
-              </Link>
-              <Link
-                href={localeHref(locale, '/app')}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 text-white px-6 py-3.5 hover:bg-white/10 transition"
-              >
-                {d.ctaApp}
-              </Link>
-            </div>
-          </div>
-        </section>
+        <HomeShopTop locale={locale} />
 
         {/* ====== RANGE ====== */}
         <section className="mb-8" aria-label={d.range.title}>
@@ -89,31 +44,6 @@ export default async function Landing({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </div>
-        </section>
-
-        {/* ====== TRUST BAR ====== */}
-        <section className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mb-20">
-          {d.trustBar.map((item, i) => {
-            const icons = [
-              // titanium = shield-check
-              <path key="t" d="M12 2L4 7v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V7l-8-5z M9 12l2 2 4-4" />,
-              // bayonne = pin
-              <path key="b" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />,
-              // free shipping = truck
-              <path key="s" d="M1 3h15v13H1z M16 8h4l3 3v5h-7z M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
-            ];
-            return (
-              <span
-                key={item}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur px-4 py-2 text-xs uppercase tracking-widest text-white/70"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="text-[#4DB8C7]">
-                  {icons[i]}
-                </svg>
-                {item}
-              </span>
-            );
-          })}
         </section>
 
         {/* ====== CHOOSE ====== */}
