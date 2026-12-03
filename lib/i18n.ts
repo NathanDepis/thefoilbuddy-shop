@@ -246,7 +246,7 @@ const en: Dict = {
   },
   shop: {
     title: 'Shop',
-    subtitle: 'Three tools. One mission: more time riding, less time fixing.',
+    subtitle: 'Our tools, plus a few accessories from riders we trust. One mission: more time riding, less time fixing.',
     bundlePromo: 'Buy 2, save 10%',
     viewDetails: 'View details',
     newBadge: 'New',
@@ -420,7 +420,7 @@ const fr: Dict = {
   },
   shop: {
     title: 'Boutique',
-    subtitle: 'Trois outils. Une mission : plus de temps à rider, moins à bricoler.',
+    subtitle: 'Nos outils, et quelques accessoires de riders qu’on connaît. Une mission : plus de temps à rider, moins à bricoler.',
     bundlePromo: '2 achetés, 10% offerts',
     viewDetails: 'Voir le produit',
     newBadge: 'Nouveau',
