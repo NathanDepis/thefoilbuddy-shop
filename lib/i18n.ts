@@ -247,7 +247,7 @@ const en: Dict = {
   shop: {
     title: 'Shop',
     subtitle: 'Our tools, plus a few accessories from riders we trust. One mission: more time riding, less time fixing.',
-    bundlePromo: 'Buy 2, save 10%',
+    bundlePromo: 'Buy 2 Foil Buddy tools, save 10%',
     viewDetails: 'View details',
     newBadge: 'New',
   },
@@ -421,7 +421,7 @@ const fr: Dict = {
   shop: {
     title: 'Boutique',
     subtitle: 'Nos outils, et quelques accessoires de riders qu’on connaît. Une mission : plus de temps à rider, moins à bricoler.',
-    bundlePromo: '2 achetés, 10% offerts',
+    bundlePromo: '2 outils The Foil Buddy achetés, 10% offerts',
     viewDetails: 'Voir le produit',
     newBadge: 'Nouveau',
   },

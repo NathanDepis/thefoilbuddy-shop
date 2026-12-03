@@ -11,7 +11,7 @@ import Footer from '@/components/Footer';
 import VideoTestimonials from '@/components/VideoTestimonials';
 import ProductReviews from '@/components/product/ProductReviews';
 import { getReviewStats } from '@/lib/reviews';
-import { partnerExtra, preorderLabel, preorderBadge } from '@/lib/partner-products';
+import { partnerExtra, preorderLabel, preorderBadge, PARTNER_APP_BLOCK } from '@/lib/partner-products';
 import { type ProductOption } from '@/components/product/ProductBuyBox';
 import {
   VariantProvider,
@@ -355,6 +355,16 @@ export default async function ProductPage({
                 className="prose prose-invert prose-sm max-w-none text-white/80 leading-relaxed [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-5 [&_p]:my-3"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
+            </section>
+          );
+        })()}
+
+        {product.slug && PARTNER_APP_BLOCK[product.slug.normalize('NFC')] && (() => {
+          const b = PARTNER_APP_BLOCK[product.slug!.normalize('NFC')][locale];
+          return (
+            <section className="mb-16 max-w-4xl rounded-2xl border border-[#4DB8C7]/30 bg-[#4DB8C7]/10 p-5 sm:p-6">
+              <h2 className="text-xs uppercase tracking-widest text-[#4DB8C7] mb-3">{b.kicker}</h2>
+              <p className="text-white/85 leading-relaxed">{b.text}</p>
             </section>
           );
         })()}

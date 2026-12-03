@@ -70,3 +70,27 @@ export function preorderLabel(locale: Locale, slug: string | null | undefined): 
 export function preorderBadge(locale: Locale): string {
   return locale === 'fr' ? 'Précommande' : 'Pre-order';
 }
+
+/** Why a partner product belongs with the TheFoilBuddy app (product page + shop note). */
+export const PARTNER_APP_BLOCK: Record<string, Record<Locale, { kicker: string; text: string }>> = {
+  'mouthmount-a3d-sport': {
+    fr: {
+      kicker: "Avec l'app TheFoilBuddy",
+      text: "Filme ta session à la première personne. Dans l'app TheFoilBuddy, le monteur vidéo cale ta vidéo sur ta trace GPS : ta vitesse s'affiche sur les images, au bon moment. Tu en sors un clip avec tes stats, prêt à partager.",
+    },
+    en: {
+      kicker: 'With the TheFoilBuddy app',
+      text: 'Film your session first-person. In the TheFoilBuddy app, the video editor syncs your footage with your GPS track: your speed shows on screen, at the right moment. You get a clip with your stats, ready to share.',
+    },
+  },
+  'pochette-etanche-a3d-sport': {
+    fr: {
+      kicker: "Avec l'app TheFoilBuddy",
+      text: "Ton téléphone vient sur l'eau avec toi, au sec. Lance l'enregistrement dans l'app TheFoilBuddy avant de partir : le GPS trace ta session, et le coach IA te débriefe au retour. Et s'il y a un pépin, ton téléphone est sur toi.",
+    },
+    en: {
+      kicker: 'With the TheFoilBuddy app',
+      text: "Your phone comes on the water with you, kept dry. Start recording in the TheFoilBuddy app before you paddle out: GPS tracks your session, and the AI coach debriefs you back on the beach. And if something goes wrong, your phone is on you.",
+    },
+  },
+};

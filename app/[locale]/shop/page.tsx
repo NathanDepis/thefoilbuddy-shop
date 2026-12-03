@@ -54,6 +54,11 @@ export default async function ShopPage({
                 {d.shop.title}
               </h2>
               <p className="text-white/60 mt-1">{d.shop.subtitle}</p>
+              <p className="text-white/60 mt-1 text-sm">
+                {locale === 'fr'
+                  ? "La pochette étanche et le Mouthmount A3D vont avec l'app TheFoilBuddy : ton téléphone enregistre ta session au GPS, ta caméra la filme, l'app en fait un clip calé sur ta vitesse."
+                  : 'The A3D waterproof pouch and Mouthmount go with the TheFoilBuddy app: your phone records your session with GPS, your camera films it, the app turns it into a clip synced with your speed.'}
+              </p>
             </div>
             <span className="inline-flex items-center gap-2 rounded-full bg-[#9ED63A]/15 text-[#9ED63A] text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-[#9ED63A]/30">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
