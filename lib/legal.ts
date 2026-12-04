@@ -153,7 +153,7 @@ const termsFr: LegalDoc = {
     },
     {
       heading: '6. Livraison',
-      body: `Les commandes sont expédiées sous 72 heures ouvrées à compter de la validation du paiement. Les délais de livraison varient de 3 à 5 jours ouvrés en France métropolitaine. La livraison est gratuite en France métropolitaine. Pour toute expédition hors France, les frais et délais sont indiqués lors du checkout. Le Vendeur ne saurait être tenu responsable des retards imputables au transporteur.`,
+      body: `Les commandes sont expédiées sous 72 heures ouvrées à compter de la validation du paiement. Les délais de livraison varient de 3 à 5 jours ouvrés en France métropolitaine. La livraison est gratuite en France métropolitaine pour les outils The Foil Buddy. Pour les produits de nos partenaires, ainsi que pour toute expédition hors France, les frais de port et délais sont indiqués lors du checkout ; dans un panier mixte, seuls les frais de port des produits partenaires sont facturés. Le Vendeur ne saurait être tenu responsable des retards imputables au transporteur.`,
     },
     {
       heading: '7. Droit de rétractation',
@@ -224,7 +224,7 @@ const termsEn: LegalDoc = {
     },
     {
       heading: '6. Shipping',
-      body: `Orders are shipped within 72 working hours from payment confirmation. Delivery times range from 3 to 5 working days in metropolitan France. Shipping is free within metropolitan France. For international shipments, fees and times are indicated at checkout. The Seller cannot be held liable for delays attributable to the carrier.`,
+      body: `Orders are shipped within 72 working hours from payment confirmation. Delivery times range from 3 to 5 working days in metropolitan France. Shipping is free within metropolitan France for The Foil Buddy tools. For partner products, and for any shipment outside France, shipping fees and times are shown at checkout; in a mixed cart, only the shipping fee for partner products is charged. The Seller cannot be held liable for delays attributable to the carrier.`,
     },
     {
       heading: '7. Right of withdrawal',
@@ -381,7 +381,7 @@ const returnsFr: LegalDoc = {
   sections: [
     {
       heading: 'Livraison',
-      body: `Les commandes sont préparées et expédiées sous 72 heures ouvrées à compter de la validation du paiement. En France métropolitaine, le délai de livraison est de 3 à 5 jours ouvrés, en livraison gratuite, via La Poste / Colissimo. Pour toute expédition hors France métropolitaine, les frais et délais sont indiqués au checkout. Un email de suivi vous est envoyé dès que votre commande quitte notre atelier.`,
+      body: `Les commandes sont préparées et expédiées sous 72 heures ouvrées à compter de la validation du paiement. En France métropolitaine, le délai de livraison est de 3 à 5 jours ouvrés, via La Poste / Colissimo, gratuitement pour les outils The Foil Buddy. Pour les produits de nos partenaires et pour toute expédition hors France métropolitaine, les frais et délais sont indiqués au checkout. Un email de suivi vous est envoyé dès que votre commande quitte notre atelier.`,
     },
     {
       heading: 'Retours',
@@ -408,7 +408,7 @@ const returnsEn: LegalDoc = {
   sections: [
     {
       heading: 'Shipping',
-      body: `Orders are prepared and shipped within 72 working hours from payment confirmation. Within metropolitan France, delivery takes 3 to 5 working days with free shipping, via La Poste / Colissimo. For international shipments, fees and delivery times are indicated at checkout. A tracking email is sent as soon as your order leaves our workshop.`,
+      body: `Orders are prepared and shipped within 72 working hours from payment confirmation. Within metropolitan France, delivery takes 3 to 5 working days via La Poste / Colissimo, free of charge for The Foil Buddy tools. For partner products and for shipments outside metropolitan France, fees and delivery times are shown at checkout. A tracking email is sent as soon as your order leaves our workshop.`,
     },
     {
       heading: 'Returns',
