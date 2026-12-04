@@ -359,6 +359,7 @@ export default async function ProductPage({
                 <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A]" />
                 {d.product.stock}
               </span>}
+              {!partner && (
               <span className="inline-flex items-center gap-1.5 text-white/60">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <rect x="1" y="3" width="15" height="13" />
@@ -368,6 +369,7 @@ export default async function ProductPage({
                 </svg>
                 {d.product.freeShip}
               </span>
+              )}
             </div>
 
             <BuyBoxConnected
@@ -403,7 +405,7 @@ export default async function ProductPage({
                     {d.product.shipping.title}
                   </div>
                   <p className="text-sm text-white/70 leading-relaxed">
-                    {d.product.shipping.body}
+                    {partner ? (locale === 'fr' ? 'Expédié sous 72 h. Frais de port affichés au panier selon ta destination. Retours sous 14 jours.' : 'Ships within 72 h. Shipping cost shown at checkout for your destination. 14-day return policy.') : d.product.shipping.body}
                   </p>
                 </div>
               </div>

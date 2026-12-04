@@ -24,7 +24,7 @@ export const SHOP_META: Record<Locale, SeoMeta> = {
   fr: {
     title: 'Outils foil flottants en titane T30/T40/T45 | Foil Buddy',
     description:
-      'Outils foil en titane grade 5 qui flottent et ne rouillent pas : clé Torx T30/T40/T45, coupe-ligne. Dès 34,95 €, expédié sous 72 h.',
+      'Outils foil en titane grade 5 qui flottent et ne rouillent pas : clé Torx T30/T40/T45, coupe-ligne. Dès 34,95 €, livraison offerte en France.',
   },
   en: {
     title: 'Floating titanium foil tools T30/T40/T45 | Foil Buddy',

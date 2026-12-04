@@ -128,7 +128,7 @@ const en: Dict = {
     title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
       'The floating titanium tool that tunes your foil without leaving the spot. Around it, a small range tested in session: ceramic line cutter, leash, waterproof pouch, Mouthmount. And the free app that debriefs every session.',
-    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in France, in Bayonne', 'Ships within 72 h'],
+    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in France, in Bayonne', 'Free shipping in France on our tools'],
     ctaShop: 'Shop the range',
     ctaApp: 'Discover the free app',
     range: {
@@ -274,11 +274,11 @@ const en: Dict = {
     quantity: 'Quantity',
     shipping: {
       title: 'Shipping & returns',
-      body: 'Ships within 72 h. Delivery within 3–5 business days in France. 14-day return policy.',
+      body: 'Free shipping in France. Delivery within 3–5 business days. 14-day return policy.',
     },
     titanWarning: '⚠️ Note: this tool is not suitable for the new F-One foils with Titan 2 connection, as they require a tightening torque higher than what this tool can provide.',
-    freeShip: 'Ships within 72 h',
-    stock: 'In stock',
+    freeShip: 'Free shipping in France',
+    stock: 'In stock — ships within 72 h',
     features: 'Key features',
   },
   cart: {
@@ -313,7 +313,7 @@ const fr: Dict = {
     title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
       'L\'outil en titane qui flotte et règle ton foil sans quitter le spot. Autour de lui, une petite gamme testée en session : coupe-ligne céramique, leash, pochette étanche, Mouthmount. Et l\'app gratuite qui débriefe chaque session.',
-    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué en France, à Bayonne', 'Expédié sous 72 h'],
+    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué en France, à Bayonne', 'Livraison offerte en France sur les tools'],
     ctaShop: 'Voir la gamme',
     ctaApp: 'Découvrir l\'app gratuite',
     range: {
@@ -459,11 +459,11 @@ const fr: Dict = {
     quantity: 'Quantité',
     shipping: {
       title: 'Livraison & retours',
-      body: 'Expédié sous 72 h. Livraison en 3 à 5 jours ouvrés en France. Retours sous 14 jours.',
+      body: 'Livraison gratuite en France. Expédition sous 3–5 jours ouvrés. Retours sous 14 jours.',
     },
     titanWarning: '⚠️ Attention : cet outil ne convient pas aux nouveaux foils F-One avec connexion Titan 2, qui nécessitent un couple de serrage supérieur à ce que l\'outil peut fournir.',
-    freeShip: 'Expédié sous 72 h',
-    stock: 'En stock',
+    freeShip: 'Livraison gratuite en France',
+    stock: 'En stock — expédié sous 72 h',
     features: 'Caractéristiques',
   },
   cart: {
