@@ -42,13 +42,39 @@ export async function addToCart(
     }
   }
 
+  // Products that manage variants (e.g. Double Torx + line cutter: Modèle × Couleur) are only
+  // accepted by Wix with the variant GUID — the option names alone add nothing (silently).
+  let variantId: string | undefined;
+  if (Object.keys(options).length > 0) {
+    const found = await client.products.queryProducts().eq('_id', productId).limit(1).find();
+    const product = found.items?.[0] as
+      | { manageVariants?: boolean; variants?: Array<{ _id?: string; choices?: Record<string, string> }> }
+      | undefined;
+    if (product?.manageVariants) {
+      const norm = (x: string) => x.normalize('NFC');
+      const v = product.variants?.find((vr) =>
+        Object.entries(options).every(([k, val]) => {
+          const c = vr.choices ?? {};
+          const key = Object.keys(c).find((ck) => norm(ck) === norm(k));
+          return key !== undefined && norm(c[key]) === norm(val);
+        }),
+      );
+      variantId = v?._id ?? undefined;
+    }
+  }
+
   await client.currentCart.addToCurrentCart({
     lineItems: [
       {
         catalogReference: {
           appId: WIX_STORES_APP_ID,
           catalogItemId: productId,
-          options: Object.keys(options).length > 0 ? { options } : undefined,
+          options:
+            Object.keys(options).length > 0
+              ? variantId
+                ? { variantId, options }
+                : { options }
+              : undefined,
         },
         quantity,
       },
