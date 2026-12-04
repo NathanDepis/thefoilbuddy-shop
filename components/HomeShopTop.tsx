@@ -84,6 +84,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
       : 'The floating titanium Double Torx, now with a ceramic blade to cut a net or a line.',
     newTitle: fr ? 'Ils viennent d\'arriver' : 'Just arrived',
     seeAll: fr ? 'Toute la boutique' : 'Whole shop',
+    allTitle: fr ? 'Toute la boutique' : 'Whole shop',
   };
 
   const rv = ['tool-titanium-torx-t30-t45-yellow-orange', 'tool-titanium-torx-t30-t45-green-red', 'outil-flottant-coupe-ligne-clé-torx-t45'].map(getReviewStats);
@@ -201,7 +202,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
         <section id="new" className="mb-8 scroll-mt-24">
           <div className="flex items-baseline justify-between mb-3">
             <h2 className="text-xl sm:text-2xl font-semibold text-white">{L.newTitle}</h2>
-            <Link href={localeHref(locale, '/shop')} className="text-sm text-[#4DB8C7]">
+            <Link href={`${localeHref(locale, '/shop')}#catalogue`} className="text-sm text-[#4DB8C7] py-2 -my-2">
               {L.seeAll} →
             </Link>
           </div>
@@ -245,6 +246,47 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
         </section>
       )}
 
+
+      {heading && items.length > 0 && (
+        <section id="catalogue" className="mb-10 scroll-mt-24">
+          <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3">{L.allTitle}</h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            {items.map((p) => {
+              const extra = partnerExtra(p.slug);
+              const pre = isPreorder(p.slug);
+              return (
+                <li key={p._id}>
+                  <Link
+                    href={localeHref(locale, `/shop/${p.slug}`)}
+                    className="group flex flex-col h-full rounded-2xl border border-white/10 bg-white/5 overflow-hidden hover:border-[#4DB8C7]/60 transition"
+                  >
+                    <div className="relative aspect-square bg-white overflow-hidden">
+                      {p.media?.mainMedia?.image?.url && (
+                        <img src={p.media.mainMedia.image.url} alt={p.name ?? ''} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                      )}
+                      {pre && (
+                        <span className="absolute top-2 left-2 rounded-full bg-[#FFC937] text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
+                          {preorderBadge(locale)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-3 flex-1 flex flex-col">
+                      <h3 className="text-sm font-semibold text-white leading-snug line-clamp-2">
+                        {translateProductName(locale, p.slug ?? undefined, p.name ?? undefined) ?? p.name}
+                      </h3>
+                      {extra && <p className="text-[11px] text-white/50 mt-0.5 line-clamp-1">{extra.byline[locale]}</p>}
+                      <div className="mt-auto pt-2 flex items-center justify-between">
+                        <span className="text-base font-bold text-white">{priceOf(p)}</span>
+                        <span className="text-xs text-[#4DB8C7]">{L.see.split(' ')[0]} →</span>
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <section className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
         {d.trustBar.map((item, i) => (
