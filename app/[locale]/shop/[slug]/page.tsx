@@ -18,6 +18,7 @@ import {
   GalleryConnected,
   BuyBoxConnected,
 } from '@/components/product/ProductDetails';
+import { MadeInBayonne } from '@/components/FrenchFlag';
 
 export const dynamic = 'force-dynamic';
 
@@ -348,7 +349,12 @@ export default async function ProductPage({
                 {preorder}
               </div>
             )}
-            <div className="flex items-center gap-4 mb-6 text-sm">
+            {!partner && (
+              <p className="mb-3 text-sm font-semibold text-white">
+                <MadeInBayonne locale={locale} />
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 text-sm">
               {!preorder && <span className="inline-flex items-center gap-1.5 text-white/80">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A]" />
                 {d.product.stock}

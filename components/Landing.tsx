@@ -148,14 +148,11 @@ export default async function Landing({ locale }: { locale: Locale }) {
                       'radial-gradient(circle at 20% 30%, rgba(77,184,199,0.35) 0%, transparent 60%), radial-gradient(circle at 80% 70%, rgba(158,214,58,0.25) 0%, transparent 60%)',
                   }}
                 />
-                <video
+                <img
                   className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                  src="/hero.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  src="/dt-coupe/jaune-orange-1.jpg"
+                  alt=""
+                  loading="lazy"
                   aria-hidden
                 />
                 <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A]/15 border border-[#9ED63A]/40 px-3 py-1 text-[11px] uppercase tracking-widest text-[#9ED63A] font-semibold backdrop-blur z-10">
@@ -198,7 +195,7 @@ export default async function Landing({ locale }: { locale: Locale }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Tile 1 — Workshop video + maker photo (2 cols) */}
             <div className="md:col-span-2 relative rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#0B3C5D] via-[#091E2C] to-[#041320] backdrop-blur flex flex-col">
-              <div className="relative grid grid-cols-2 min-h-[220px] sm:min-h-[260px]">
+              <div className="relative grid grid-cols-1 min-h-[220px] sm:min-h-[260px]">
                 <div className="relative overflow-hidden bg-black">
                   <video
                     className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -211,15 +208,7 @@ export default async function Landing({ locale }: { locale: Locale }) {
                     aria-hidden
                   />
                 </div>
-                <div className="relative overflow-hidden">
-                  <Image
-                    src="/marto.jpg"
-                    alt="Florian Thomar"
-                    width={800}
-                    height={800}
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                </div>
+
                 <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A]/15 border border-[#9ED63A]/40 px-3 py-1 text-[11px] uppercase tracking-widest text-[#9ED63A] font-semibold backdrop-blur z-10">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A] animate-pulse" />
                   {d.community.workshopTag}

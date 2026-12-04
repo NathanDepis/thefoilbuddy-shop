@@ -12,6 +12,10 @@ import { sortCatalog, isFoilBuddyTool } from '@/lib/catalog-order';
 import { addToCart } from '@/app/[locale]/shop/actions';
 import FoilBuddyPicker, { type PickerModel } from './FoilBuddyPicker';
 import { partnerExtra } from '@/lib/partner-products';
+import ContestBanner from './ContestBanner';
+import { MadeInBayonne } from './FrenchFlag';
+import FrenchFlag from './FrenchFlag';
+import { getReviewStats } from '@/lib/reviews';
 
 type P = {
   _id?: string | null;
@@ -82,6 +86,21 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
     seeAll: fr ? 'Toute la boutique' : 'Whole shop',
   };
 
+  const rv = ['tool-titanium-torx-t30-t45-yellow-orange', 'tool-titanium-torx-t30-t45-green-red', 'outil-flottant-coupe-ligne-clé-torx-t45'].map(getReviewStats);
+  const rvCount = rv.reduce((a, r) => a + r.count, 0);
+  const rvAvg = rvCount ? rv.reduce((a, r) => a + r.average * r.count, 0) / rvCount : 0;
+  const rvTxt = rvAvg.toFixed(1).replace('.', fr ? ',' : '.');
+  const H = {
+    kicker: fr ? 'Nouveau · Double Torx + coupe-ligne' : 'New · Double Torx + line cutter',
+    title: fr ? 'La clé Torx qui flotte. Maintenant avec un coupe-ligne.' : 'The Torx key that floats. Now with a line cutter.',
+    sub: fr
+      ? 'Deux clés Torx en titane (T30 + T40 ou T45) et une lame céramique dans l’encoche CUT : tu règles ton foil sur l’eau, et tu coupes une ligne si tu restes accroché.'
+      : 'Two titanium Torx keys (T30 + T40 or T45) and a ceramic blade in the CUT notch: adjust your foil on the water, and cut a line if you get caught.',
+    rating: fr ? `${rvTxt}/5 · ${rvCount} avis clients` : `${rvTxt}/5 · ${rvCount} customer reviews`,
+    sold: fr ? 'Plus de 1000 Foil Buddy vendus' : 'Over 1,000 Foil Buddy sold',
+    shop: fr ? 'Voir la boutique' : 'Shop all',
+  };
+
   const PL = {
     title: 'The Foil Buddy',
     from: fr ? 'à partir de' : 'from',
@@ -97,74 +116,76 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
 
   return (
     <>
-      {/* ====== HERO (compact, product-led) ====== */}
+      <ContestBanner locale={locale} />
+
+      {/* ====== HERO : the new tool, real video, value prop in 5 s ====== */}
       <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#0B3C5D] via-[#091E2C] to-[#041320] p-5 sm:p-10 mb-4">
         <div
           className="absolute -top-20 -right-20 w-[500px] h-[500px] rounded-full opacity-20 blur-3xl pointer-events-none"
           style={{ background: 'radial-gradient(circle, #4DB8C7 0%, transparent 70%)' }}
         />
-        <div className="relative grid md:grid-cols-[1fr_minmax(0,420px)] gap-5 md:gap-10 items-center">
+        <div className="relative grid md:grid-cols-[1fr_minmax(0,460px)] gap-5 md:gap-10 items-center">
           <div>
-            <h1 className="text-[1.7rem] sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
-              {heading?.title ?? d.title}
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#9ED63A]/15 border border-[#9ED63A]/40 px-3 py-1 text-[11px] uppercase tracking-widest text-[#9ED63A] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A] animate-pulse" />
+              {H.kicker}
+            </p>
+            <h1 className="mt-3 text-[1.75rem] sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
+              {heading?.title ?? H.title}
             </h1>
-            <p className="hidden sm:block text-lg text-white/75 leading-relaxed mt-4">{heading?.subtitle ?? d.subtitle}</p>
+            <p className="mt-3 text-[15px] sm:text-lg text-white/75 leading-relaxed">{heading?.subtitle ?? H.sub}</p>
+            <p className="mt-3 text-sm font-semibold text-white">
+              <MadeInBayonne locale={locale} />
+            </p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/80">
+              <span className="text-[#FFC937]" aria-hidden>★★★★★</span>
+              <span>{H.rating}</span>
+              <span className="text-white/40">·</span>
+              <span>{H.sold}</span>
+            </p>
+            <div className="hidden md:flex mt-6 flex-wrap items-center gap-3">
+              {featured?._id && <QuickAdd id={featured._id} locale={locale} label={`${L.add} · ${priceOf(featured)}`} />}
+              <Link href={localeHref(locale, '/shop')} className="inline-flex items-center rounded-full border border-white/25 px-6 py-3 font-semibold text-white hover:bg-white/10 transition">
+                {H.shop} →
+              </Link>
+            </div>
           </div>
 
-          {featured?._id ? (
-            <div className="rounded-2xl border border-[#9ED63A]/40 bg-white/[0.06] p-3 sm:p-4 flex gap-4 items-center md:flex-col md:items-stretch">
-              <Link
-                href={localeHref(locale, `/shop/${featured.slug}`)}
-                className="relative shrink-0 w-32 h-32 sm:w-40 sm:h-40 md:w-full md:h-auto md:aspect-square rounded-xl overflow-hidden bg-white"
-              >
-                {FEATURED_PRODUCT_SLUG === 'double-torx-coupe-ligne-ceramique' ? (
-                  <video
-                    src="/dt-coupe/demo-rotation.mp4"
-                    poster="/dt-coupe/demo-rotation.jpg"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label={translateProductName(locale, featured.slug ?? undefined, featured.name ?? undefined) ?? ''}
-                    className="w-full h-full object-cover"
-                  />
-                ) : featured.media?.mainMedia?.image?.url && (
-                  <img
-                    src={featured.media.mainMedia.image.url}
-                    alt={translateProductName(locale, featured.slug ?? undefined, featured.name ?? undefined) ?? ''}
-                    className="w-full h-full object-contain"
-                  />
-                )}
-                <span className="absolute top-2 left-2 inline-flex items-center rounded-full bg-[#9ED63A] text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
-                  {L.newBadge}
+          <div>
+            <Link
+              href={localeHref(locale, `/shop/${featured?.slug ?? FEATURED_PRODUCT_SLUG}`)}
+              className="relative block aspect-[4/3] md:aspect-square rounded-2xl overflow-hidden bg-black"
+            >
+              <video
+                src="/dt-coupe/demo-rotation.mp4"
+                poster="/dt-coupe/demo-rotation.jpg"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={H.title}
+                className="w-full h-full object-cover"
+              />
+              <span className="absolute top-3 left-3 rounded-full bg-[#9ED63A] text-[#0B3C5D] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
+                {L.newBadge}
+              </span>
+              {featured && (
+                <span className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-black/55 backdrop-blur px-3 py-2 text-white">
+                  <span className="text-sm font-semibold leading-tight">
+                    {translateProductName(locale, featured.slug ?? undefined, featured.name ?? undefined) ?? featured.name}
+                  </span>
+                  <span className="text-base font-bold">{priceOf(featured)}</span>
                 </span>
-              </Link>
-              <div className="min-w-0 flex-1">
-                <p className="text-[11px] uppercase tracking-widest text-[#9ED63A]">{L.kicker}</p>
-                <Link href={localeHref(locale, `/shop/${featured.slug}`)} className="block font-semibold text-white leading-snug mt-0.5">
-                  {translateProductName(locale, featured.slug ?? undefined, featured.name ?? undefined) ?? featured.name}
-                </Link>
-                <p className="hidden sm:block text-sm text-white/65 mt-1">{L.pitch}</p>
-                <p className="text-xl font-bold text-white mt-1">{priceOf(featured)}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <QuickAdd id={featured._id} locale={locale} label={L.add} />
-                  <Link href={localeHref(locale, `/shop/${featured.slug}`)} className="text-sm text-[#4DB8C7] underline-offset-4 hover:underline">
-                    {L.see}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div>
-              <Link
-                href={localeHref(locale, '/shop')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#9ED63A] text-[#0B3C5D] font-semibold px-7 py-3.5"
-              >
-                {d.ctaShop}
+              )}
+            </Link>
+            <div className="md:hidden mt-3 grid grid-cols-2 gap-2">
+              {featured?._id && <QuickAdd id={featured._id} locale={locale} label={L.add} compact />}
+              <Link href={localeHref(locale, '/shop')} className="inline-flex items-center justify-center rounded-full border border-white/25 px-3 py-2 text-sm font-semibold text-white">
+                {H.shop} →
               </Link>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -233,9 +254,13 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
               i === 0 ? 'border-[#FFC937]/50 bg-[#FFC937]/10 text-[#FFC937] font-semibold' : 'border-white/15 bg-white/5 text-white/70'
             }`}
           >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={i === 0 ? '' : 'text-[#4DB8C7]'}>
-              {TRUST_ICONS[i]}
-            </svg>
+            {i === 1 ? (
+              <FrenchFlag className="w-[16px] h-[11px]" />
+            ) : (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={i === 0 ? '' : 'text-[#4DB8C7]'}>
+                {TRUST_ICONS[i]}
+              </svg>
+            )}
             {item}
           </span>
         ))}

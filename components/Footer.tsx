@@ -13,6 +13,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     { href: '/terms', label: d.terms },
     { href: '/privacy', label: d.privacy },
     { href: '/returns', label: d.returns },
+    { href: '/jeu-concours', label: locale === 'fr' ? 'Règlement jeu concours' : 'Giveaway rules' },
   ];
 
   return (

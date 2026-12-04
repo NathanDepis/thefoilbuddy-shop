@@ -128,7 +128,7 @@ const en: Dict = {
     title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
       'The floating titanium tool that tunes your foil without leaving the spot. Around it, a small range tested in session: ceramic line cutter, leash, waterproof pouch, Mouthmount. And the free app that debriefs every session.',
-    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in Bayonne', 'Free shipping in France'],
+    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in France, in Bayonne', 'Free shipping in France'],
     ctaShop: 'Shop the range',
     ctaApp: 'Discover the free app',
     range: {
@@ -313,7 +313,7 @@ const fr: Dict = {
     title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
       'L\'outil en titane qui flotte et règle ton foil sans quitter le spot. Autour de lui, une petite gamme testée en session : coupe-ligne céramique, leash, pochette étanche, Mouthmount. Et l\'app gratuite qui débriefe chaque session.',
-    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué à Bayonne', 'Livraison offerte en France'],
+    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué en France, à Bayonne', 'Livraison offerte en France'],
     ctaShop: 'Voir la gamme',
     ctaApp: 'Découvrir l\'app gratuite',
     range: {

@@ -10,7 +10,7 @@ import type { Locale } from './i18n';
 export const COMPANY = {
   name: 'THEFOILBUDDY',
   legalForm: 'SAS, société par actions simplifiée',
-  capital: '100 €',
+  capital: '167 €',
   address: '31 chemin de Hausses, Résidence Californie — Apt. 7, 64100 Bayonne, France',
   siren: '100 479 591',
   siret: '100 479 591 00016',
