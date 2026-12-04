@@ -58,10 +58,17 @@ function looksLikeSizeOption(name: string): boolean {
   return n.includes('size') || n.includes('taille');
 }
 
-function labelFor(name: string, labels: Labels): string {
+function labelFor(name: string, labels: Labels, locale?: string): string {
   if (looksLikeColorOption(name)) return labels.color;
   if (looksLikeSizeOption(name)) return labels.size;
+  if (locale === 'en' && /^mod[eè]le$/i.test(name)) return 'Model';
   return name;
+}
+
+/** Wix choice values are stored in French; show them in English on /en. */
+function choiceText(value: string, locale?: string): string {
+  if (locale !== 'en') return value;
+  return value.replace(/\s*\+\s*coupe-ligne/i, ' + line cutter').replace(/^Rouge-Vert$/i, 'Red-green').replace(/^Jaune-Orange$/i, 'Yellow-orange');
 }
 
 export default function ProductBuyBox({
@@ -103,9 +110,9 @@ export default function ProductBuyBox({
         <div key={opt.name}>
           <div className="flex items-baseline justify-between mb-3">
             <span className="text-xs uppercase tracking-widest text-white/60">
-              {labelFor(opt.name, labels)}
+              {labelFor(opt.name, labels, locale)}
             </span>
-            <span className="text-sm text-white/90">{opt.active}</span>
+            <span className="text-sm text-white/90">{opt.active ? choiceText(opt.active, locale) : opt.active}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {opt.choices.map((choice) => {
@@ -146,7 +153,7 @@ export default function ProductBuyBox({
                       : 'border-white/20 bg-white/5 text-white/70 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  {choice.value}
+                  {choiceText(choice.value, locale)}
                 </button>
               );
             })}
