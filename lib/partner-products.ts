@@ -20,8 +20,8 @@ export const PARTNER_PRODUCTS: Record<string, PartnerExtra> = {
   'leash-foil-lotura-dortokai': {
     brand: 'Dortokai',
     byline: {
-      fr: 'by Dortokai, petite boutique basque',
-      en: 'by Dortokai, a small Basque surf shop',
+      fr: 'by Dortokai, petite boutique basée à Hendaye, au Pays basque',
+      en: 'by Dortokai, a small shop based in Hendaye, in the Basque Country',
     },
     href: 'https://dortokai.eu/',
   },

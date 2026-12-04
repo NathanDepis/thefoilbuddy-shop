@@ -128,7 +128,7 @@ const en: Dict = {
     title: 'The Foil Buddy, and everything else you need on the water.',
     subtitle:
       'The floating titanium tool that tunes your foil without leaving the spot. Around it, a small range tested in session: ceramic line cutter, leash, waterproof pouch, Mouthmount. And the free app that debriefs every session.',
-    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in France, in Bayonne', 'Free shipping in France'],
+    trustBar: ['Over 1,000 Foil Buddy sold', 'Designed and made in France, in Bayonne', 'Ships within 72 h'],
     ctaShop: 'Shop the range',
     ctaApp: 'Discover the free app',
     range: {
@@ -274,11 +274,11 @@ const en: Dict = {
     quantity: 'Quantity',
     shipping: {
       title: 'Shipping & returns',
-      body: 'Free shipping in France. Delivery within 3–5 business days. 14-day return policy.',
+      body: 'Ships within 72 h. Delivery within 3–5 business days in France. 14-day return policy.',
     },
     titanWarning: '⚠️ Note: this tool is not suitable for the new F-One foils with Titan 2 connection, as they require a tightening torque higher than what this tool can provide.',
-    freeShip: 'Free shipping in France',
-    stock: 'In stock — ships in 48h',
+    freeShip: 'Ships within 72 h',
+    stock: 'In stock',
     features: 'Key features',
   },
   cart: {
@@ -292,7 +292,7 @@ const en: Dict = {
   },
   thanks: {
     title: 'Thanks for your order!',
-    body: 'You\'ll receive a confirmation email in a few minutes. Your order is being prepared and will ship within 48h.',
+    body: 'You\'ll receive a confirmation email in a few minutes. Your order is being prepared and will ship within 72 h.',
     backToShop: 'Back to shop',
   },
   footer: {
@@ -313,7 +313,7 @@ const fr: Dict = {
     title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
     subtitle:
       'L\'outil en titane qui flotte et règle ton foil sans quitter le spot. Autour de lui, une petite gamme testée en session : coupe-ligne céramique, leash, pochette étanche, Mouthmount. Et l\'app gratuite qui débriefe chaque session.',
-    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué en France, à Bayonne', 'Livraison offerte en France'],
+    trustBar: ['Plus de 1000 Foil Buddy vendus', 'Conçu et fabriqué en France, à Bayonne', 'Expédié sous 72 h'],
     ctaShop: 'Voir la gamme',
     ctaApp: 'Découvrir l\'app gratuite',
     range: {
@@ -459,11 +459,11 @@ const fr: Dict = {
     quantity: 'Quantité',
     shipping: {
       title: 'Livraison & retours',
-      body: 'Livraison gratuite en France. Expédition sous 3–5 jours ouvrés. Retours sous 14 jours.',
+      body: 'Expédié sous 72 h. Livraison en 3 à 5 jours ouvrés en France. Retours sous 14 jours.',
     },
     titanWarning: '⚠️ Attention : cet outil ne convient pas aux nouveaux foils F-One avec connexion Titan 2, qui nécessitent un couple de serrage supérieur à ce que l\'outil peut fournir.',
-    freeShip: 'Livraison gratuite en France',
-    stock: 'En stock — expédié sous 48h',
+    freeShip: 'Expédié sous 72 h',
+    stock: 'En stock',
     features: 'Caractéristiques',
   },
   cart: {
@@ -477,7 +477,7 @@ const fr: Dict = {
   },
   thanks: {
     title: 'Merci pour ta commande !',
-    body: 'Tu vas recevoir un email de confirmation dans quelques minutes. Ta commande est prise en charge et sera expédiée sous 48h.',
+    body: 'Tu vas recevoir un email de confirmation dans quelques minutes. Ta commande est prise en charge et sera expédiée sous 72 h.',
     backToShop: 'Retour à la boutique',
   },
   footer: {
@@ -552,7 +552,7 @@ const PRODUCT_DESCRIPTION_OVERRIDES: Record<Locale, Record<string, string>> = {
   en: {},
   fr: {
     'leash-foil-lotura-dortokai':
-      '<p>By Dortokai, petite boutique basque : <a href="https://dortokai.eu/" target="_blank" rel="noopener">dortokai.eu</a></p>' +
+      '<p>By Dortokai, petite boutique basée à Hendaye, au Pays basque : <a href="https://dortokai.eu/" target="_blank" rel="noopener">dortokai.eu</a></p>' +
       '<p>Un leash pensé pour le foil, pas adapté d\'un leash de surf. Court (125 cm, 165 cm étiré), plat (1,5 cm), sans aucune pièce en métal ni en plastique. Il traîne moins, ne prend pas l\'eau et se fait oublier sous le pied.</p>' +
       '<ul>' +
       '<li><p>Court : 125 cm, il ne s\'emmêle pas dans ton foil quand tu attends au pic.</p></li>' +
