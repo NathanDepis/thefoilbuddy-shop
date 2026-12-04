@@ -13,11 +13,11 @@ export default function ContestBanner({ locale }: { locale: Locale }) {
       className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-[#FFC937]/50 bg-[#FFC937]/10 px-4 py-3 text-sm text-white hover:bg-[#FFC937]/15 transition"
     >
       <span>
-        <span className="font-bold text-[#FFC937]">{fr ? 'Jeu concours 5 → 14/12' : 'Giveaway Dec 5 → 14'}</span>
+        <span className="font-bold text-[#FFC937]">{fr ? 'Jeu concours 5 → 14/12 · ' : 'Giveaway Dec 5 → 14 · '}</span>
         <span className="text-white/85">
           {fr
-            ? ' · Enregistre une session dans l’app et gagne un Double Torx + coupe-ligne ou 50 € de bon d’achat.'
-            : ' · Record a session in the app and win a Double Torx + line cutter or a €50 voucher.'}
+            ? 'Tente ta chance : enregistre une session et participe au tirage du 17/12'
+            : 'Try your luck: record a session and enter the Dec 17 draw'}
         </span>
       </span>
       <span className="shrink-0 font-semibold text-[#FFC937] underline-offset-4 hover:underline">{fr ? 'Règlement' : 'Rules'} →</span>

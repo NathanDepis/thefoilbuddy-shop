@@ -80,11 +80,14 @@ export default async function Landing({ locale }: { locale: Locale }) {
                     </div>
                   </div>
                 ))}
-                <div className="relative z-[1] w-[33%] translate-y-[4%] rounded-[1.3rem] sm:rounded-[1.7rem] bg-[#05131c] p-1 sm:p-1.5 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-white/25">
-                  <div className="absolute top-2 sm:top-3 left-1/2 -translate-x-1/2 w-[30%] h-1 sm:h-1.5 rounded-full bg-black/70 z-[2]" />
-                  <div className="aspect-[720/1463] overflow-hidden rounded-[1.05rem] sm:rounded-[1.35rem]">
-                    <Image src={`/app-shots/v2-deb-${locale === 'fr' ? 'fr' : 'en'}.jpg`} alt={d.app.shots[1]} width={360} height={732} className="w-full h-full object-cover object-top" />
-                  </div>
+                <div className="relative z-[1] w-[38%] tfb-floaty rounded-2xl overflow-hidden shadow-[0_30px_60px_-15px_rgba(0,0,0,0.85)] ring-1 ring-[#E5FF3A]/40">
+                  <Image
+                    src={`/app-shots/session-card-${locale === 'fr' ? 'fr' : 'en'}.jpg`}
+                    alt={locale === 'fr' ? 'Carte de session TheFoilBuddy : 36 min de wingfoil à Saint-Jean-de-Luz' : 'TheFoilBuddy session card: 36 min of wingfoil in Saint-Jean-de-Luz'}
+                    width={540}
+                    height={960}
+                    className="w-full h-auto"
+                  />
                 </div>
 
                 <div className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[#4DB8C7]/15 border border-[#4DB8C7]/40 px-3 py-1 text-[11px] uppercase tracking-widest text-[#4DB8C7] font-semibold backdrop-blur z-10">
