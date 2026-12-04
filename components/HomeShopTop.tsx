@@ -133,7 +133,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
             <h1 className="mt-3 text-[1.75rem] sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
               {heading?.title ?? H.title}
             </h1>
-            <p className="mt-3 text-[15px] sm:text-lg text-white/75 leading-relaxed">{heading?.subtitle ?? H.sub}</p>
+            <p className="mt-3 text-sm sm:text-lg text-white/75 leading-relaxed">{heading?.subtitle ?? H.sub}</p>
             <p className="mt-3 text-sm font-semibold text-white">
               <MadeInBayonne locale={locale} />
             </p>
@@ -154,7 +154,7 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
           <div>
             <Link
               href={localeHref(locale, `/shop/${featured?.slug ?? FEATURED_PRODUCT_SLUG}`)}
-              className="relative block aspect-[4/3] md:aspect-square rounded-2xl overflow-hidden bg-black"
+              className="relative block aspect-[16/10] md:aspect-square rounded-2xl overflow-hidden bg-black"
             >
               <video
                 src="/dt-coupe/demo-rotation.mp4"
