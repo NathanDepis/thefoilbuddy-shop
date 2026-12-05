@@ -31,10 +31,10 @@ export async function checkout(rawLocale: string = DEFAULT_LOCALE) {
   const { redirectSession } = await client.redirects.createRedirectSession({
     ecomCheckout: { checkoutId },
     callbacks: {
-      postFlowUrl: `${origin}${localePath(locale, '/cart/thanks')}`,
+      // postFlowUrl = « Continuer mes achats » / abandon du checkout : retour à la boutique du site.
+      postFlowUrl: `${origin}${localePath(locale, '/shop')}`,
       thankYouPageUrl: `${origin}${localePath(locale, '/cart/thanks')}`,
       cartPageUrl: `${origin}${localePath(locale, '/cart')}`,
-      continueBrowsingUrl: `${origin}${localePath(locale, '/shop')}`,
     },
   });
   if (!redirectSession?.fullUrl) {
