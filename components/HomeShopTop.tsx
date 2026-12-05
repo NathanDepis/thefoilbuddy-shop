@@ -96,8 +96,8 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
     from: fr ? 'à partir de' : 'from',
     fromPrice: minModel?.price ?? '',
     pitch: fr
-      ? "La clé Torx qui flotte, accrochée à ton harnais ou ton leash. Choisis ton modèle, ton coloris, c'est parti."
-      : 'The floating Torx key, clipped to your harness or leash. Pick your model and colour, done.',
+      ? "La clé Torx qui flotte, accrochée à ton harnais ou autour du cou. Choisis ton modèle, ton coloris, c'est parti."
+      : 'The floating Torx key: clip it to your harness or wear it around your neck. Pick your model and colour, done.',
     model: fr ? 'Modèle' : 'Model',
     add: all.product.addToCart,
     see: fr ? 'Voir la fiche' : 'See details',

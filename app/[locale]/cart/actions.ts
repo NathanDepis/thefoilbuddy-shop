@@ -34,6 +34,7 @@ export async function checkout(rawLocale: string = DEFAULT_LOCALE) {
       postFlowUrl: `${origin}${localePath(locale, '/cart/thanks')}`,
       thankYouPageUrl: `${origin}${localePath(locale, '/cart/thanks')}`,
       cartPageUrl: `${origin}${localePath(locale, '/cart')}`,
+      continueBrowsingUrl: `${origin}${localePath(locale, '/shop')}`,
     },
   });
   if (!redirectSession?.fullUrl) {
