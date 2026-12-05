@@ -22,6 +22,26 @@ import { MadeInBayonne } from '@/components/FrenchFlag';
 
 export const dynamic = 'force-dynamic';
 
+// Shipping zones mirror the Wix delivery regions; rates = Wix shipping options (04/12/2026):
+// Foil Buddy tools: FR free, EU 4.95, US 29.90, rest of world 9.90 — partner products: Sendcloud rates.
+const EU_COUNTRIES = ['ES', 'IT', 'DE', 'PT', 'HR', 'IE', 'GR', 'NL', 'AT', 'SI', 'PL', 'BE', 'DK', 'NO', 'SE', 'HU', 'RO', 'BG', 'FI'];
+const ROW_COUNTRIES = ['AU', 'JP', 'MX', 'BR', 'AE', 'ID', 'TH', 'PE', 'MA', 'CN', 'NZ', 'SG', 'CA', 'IL', 'ZA', 'AR', 'KR', 'SA', 'CR', 'MC', 'CH', 'GB', 'VN'];
+function shippingDetailsLd(partner: boolean) {
+  const zones: Array<[string[], string, number, number]> = partner
+    ? [[['FR'], '9.59', 2, 5], [EU_COUNTRIES, '14.86', 3, 8], [['US'], '43.24', 7, 15], [ROW_COUNTRIES, '38.56', 7, 15]]
+    : [[['FR'], '0.00', 2, 5], [EU_COUNTRIES, '4.95', 3, 8], [['US'], '29.90', 7, 15], [ROW_COUNTRIES, '9.90', 7, 15]];
+  return zones.map(([countries, value, tMin, tMax]) => ({
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value, currency: 'EUR' },
+    shippingDestination: countries.map((c) => ({ '@type': 'DefinedRegion', addressCountry: c })),
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 3, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: tMin, maxValue: tMax, unitCode: 'DAY' },
+    },
+  }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!_isLocale(locale)) return {};
@@ -221,7 +241,9 @@ export default async function ProductPage({
           returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
           merchantReturnDays: 14,
           returnMethod: 'https://schema.org/ReturnByMail',
+          returnFees: 'https://schema.org/ReturnShippingFees',
         },
+        shippingDetails: shippingDetailsLd(Boolean(partner)),
       },
     }),
     ...(reviewStats.count > 0 && {
