@@ -513,6 +513,9 @@ export function localeHref(locale: Locale, path: string): string {
  */
 const PRODUCT_NAME_OVERRIDES: Record<Locale, Record<string, string>> = {
   en: {
+    // A3D pre-order: the Wix name carries the pre-order mention for cart/checkout; keep the site name clean.
+    'pochette-etanche-a3d-sport': 'A3D Sport Waterproof Pouch',
+    'mouthmount-a3d-sport': 'A3D Sport Mouthmount',
     // Single key + cutter: say "Single" so nobody mixes it up with the new Double Torx + cutter.
     'outil-flottant-coupe-ligne-clé-torx-t45': 'Single Torx + line cutter',
     'outil-flottant-coupe-ligne-cl%C3%A9-torx-t45': 'Single Torx + line cutter',
@@ -546,7 +549,7 @@ export function translateProductName(
  * (prose-invert, bullets, spacing) continue to work.
  */
 const PREORDER_FR =
-  '<p><strong>Précommande : expédition à partir du 20 décembre 2026.</strong></p>';
+  '<p><strong>Précommande : expédition fin décembre.</strong></p>';
 
 const PRODUCT_DESCRIPTION_OVERRIDES: Record<Locale, Record<string, string>> = {
   en: {},

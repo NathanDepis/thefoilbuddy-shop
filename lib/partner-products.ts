@@ -14,7 +14,7 @@ export type PartnerExtra = {
 };
 
 // Pre-order ship date: to be confirmed once A3D confirms delivery (~mid-December).
-const A3D_SHIPS_FROM = '2026-12-20';
+const A3D_SHIPS_FROM = '2026-12-31';
 
 export const PARTNER_PRODUCTS: Record<string, PartnerExtra> = {
   'leash-foil-lotura-dortokai': {
@@ -69,7 +69,7 @@ export function isPreorder(slug: string | null | undefined): boolean {
   return Boolean(partnerExtra(slug)?.preorderShipsFrom) || PREORDER_NO_DATE.has(slug.normalize('NFC'));
 }
 
-/** "Précommande — expédition à partir du 20 décembre" / "Pre-order — ships from 20 December". */
+/** "Précommande — expédition fin décembre" / "Pre-order — ships end of December" (A3D, 05/12). */
 export function preorderLabel(locale: Locale, slug: string | null | undefined): string | undefined {
   if (slug && PREORDER_NO_DATE.has(slug.normalize('NFC'))) {
     return locale === 'fr'
@@ -78,10 +78,16 @@ export function preorderLabel(locale: Locale, slug: string | null | undefined): 
   }
   const iso = partnerExtra(slug)?.preorderShipsFrom;
   if (!iso) return undefined;
-  const date = formatShipDate(locale, iso);
-  return locale === 'fr'
-    ? `Précommande — expédition à partir du ${date}`
-    : `Pre-order — ships from ${date}`;
+  return locale === 'fr' ? 'Précommande — expédition fin décembre' : 'Pre-order — ships end of December';
+}
+
+/** Wix product ids of pre-order products (used in the cart, where only ids are known). */
+export const PREORDER_WIX_IDS = new Set<string>([
+  '1bd15d52-5e26-4dc3-948d-a77c428401b4', // A3D pochette
+  'c04cd725-9417-47f2-8447-1de5ea9689f5', // A3D Mouthmount
+]);
+export function preorderCartNote(locale: Locale): string {
+  return locale === 'fr' ? 'Précommande — expédition fin décembre' : 'Pre-order — ships end of December';
 }
 
 export function preorderBadge(locale: Locale): string {

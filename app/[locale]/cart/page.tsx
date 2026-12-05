@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { NOINDEX } from '@/lib/seo';
 import Link from 'next/link';
+import { PREORDER_WIX_IDS, preorderCartNote } from '@/lib/partner-products';
 import { notFound } from 'next/navigation';
 import { getWixClient } from '@/lib/wix-server';
 import { isLocale, t, localeHref, type Locale } from '@/lib/i18n';
@@ -111,6 +112,9 @@ export default async function CartPage({
                     )}
                     <div className="flex-1 min-w-0 basis-40">
                       <div className="font-semibold text-white">{name}</div>
+                      {PREORDER_WIX_IDS.has(li.catalogReference?.catalogItemId ?? '') && (
+                        <div className="text-xs font-semibold text-[#FFC937] mt-0.5">{preorderCartNote(locale)}</div>
+                      )}
                       <div className="text-sm text-white/60 mt-0.5">
                         {linePrice}
                       </div>

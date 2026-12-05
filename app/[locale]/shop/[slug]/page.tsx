@@ -402,7 +402,7 @@ export default async function ProductPage({
                 color: d.product.color,
                 size: d.product.size,
                 quantity: d.product.quantity,
-                addToCart: d.product.addToCart,
+                addToCart: preorder ? (locale === 'fr' ? 'Précommander' : 'Pre-order now') : d.product.addToCart,
                 adding: d.product.adding,
               }}
             />
