@@ -10,5 +10,11 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <>{children}</>;
+  // Root layout can't see the locale: set <html lang> right away (FR pages were announced as English).
+  return (
+    <>
+      <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(locale)}` }} />
+      {children}
+    </>
+  );
 }

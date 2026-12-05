@@ -407,12 +407,6 @@ export default async function ProductPage({
               }}
             />
 
-            {!partner && <div className="mt-8 rounded-2xl border border-amber-400/30 bg-amber-400/10 backdrop-blur p-5">
-              <p className="text-sm text-amber-200 leading-relaxed">
-                {d.product.titanWarning}
-              </p>
-            </div>}
-
             <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-5">
               <div className="flex items-start gap-3">
                 <div className="text-[#4DB8C7] mt-0.5">
@@ -449,6 +443,7 @@ export default async function ProductPage({
                 className="prose prose-invert prose-sm max-w-none text-white/80 leading-relaxed [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-5 [&_p]:my-3"
                 dangerouslySetInnerHTML={{ __html: html }}
               />
+              {!partner && <p className="mt-6 text-xs text-white/45 leading-relaxed">{d.product.titanWarning}</p>}
             </section>
           );
         })()}

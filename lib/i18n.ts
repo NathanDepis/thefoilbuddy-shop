@@ -274,9 +274,9 @@ const en: Dict = {
     quantity: 'Quantity',
     shipping: {
       title: 'Shipping & returns',
-      body: 'Free shipping in France. Delivery within 3–5 business days. 14-day return policy.',
+      body: 'Free shipping in France. Ships within 72 h, delivered in 3–5 business days. 14-day return policy.',
     },
-    titanWarning: '⚠️ Note: this tool is not suitable for the new F-One foils with Titan 2 connection, as they require a tightening torque higher than what this tool can provide.',
+    titanWarning: 'Compatibility: the new F-One foils with the Titan 2 connection need a higher tightening torque than this tool provides.',
     freeShip: 'Free shipping in France',
     stock: 'In stock — ships within 72 h',
     features: 'Key features',
@@ -459,9 +459,9 @@ const fr: Dict = {
     quantity: 'Quantité',
     shipping: {
       title: 'Livraison & retours',
-      body: 'Livraison gratuite en France. Expédition sous 3–5 jours ouvrés. Retours sous 14 jours.',
+      body: 'Livraison gratuite en France. Expédié sous 72 h, livré en 3 à 5 jours ouvrés. Retours sous 14 jours.',
     },
-    titanWarning: '⚠️ Attention : cet outil ne convient pas aux nouveaux foils F-One avec connexion Titan 2, qui nécessitent un couple de serrage supérieur à ce que l\'outil peut fournir.',
+    titanWarning: 'Compatibilité : les nouveaux foils F-One à connexion Titan 2 demandent un couple de serrage supérieur à celui de cet outil.',
     freeShip: 'Livraison gratuite en France',
     stock: 'En stock — expédié sous 72 h',
     features: 'Caractéristiques',
