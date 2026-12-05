@@ -22,6 +22,33 @@ export async function addToCart(
   locale: string = DEFAULT_LOCALE,
 ) {
   const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  await addLine(productId, quantity, selectedOptions, loc);
+  redirect(cartPath(loc));
+}
+
+/** Add without leaving the page: returns the new cart quantity (header badge + toast). */
+export async function addToCartInline(
+  productId: string,
+  quantity: number = 1,
+  selectedOptions?: OptionSelection,
+  locale: string = DEFAULT_LOCALE,
+): Promise<{ ok: boolean; count: number }> {
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
+  try {
+    const count = await addLine(productId, quantity, selectedOptions, loc);
+    return { ok: count > 0, count };
+  } catch {
+    return { ok: false, count: 0 };
+  }
+}
+
+async function addLine(
+  productId: string,
+  quantity: number,
+  selectedOptions: OptionSelection | undefined,
+  locale: Locale,
+): Promise<number> {
+  const loc = isLocale(locale) ? locale : DEFAULT_LOCALE;
   const client = await getWixClientWithSession(loc);
 
   // If the caller passed explicit options (from variant selector) use those.
@@ -81,16 +108,15 @@ export async function addToCart(
     ],
   });
 
-  revalidatePath(cartPath(loc));
-  revalidatePath(`/${loc}/shop`, 'layout');
-  redirect(cartPath(loc));
+  revalidatePath('/', 'layout');
+  const cart = await client.currentCart.getCurrentCart().catch(() => null);
+  return (cart?.lineItems ?? []).reduce((sum, li) => sum + (li.quantity ?? 0), 0);
 }
 
 export async function removeItem(lineItemId: string) {
   const { client } = await getWixClient();
   await client.currentCart.removeLineItemsFromCurrentCart([lineItemId]);
-  revalidatePath('/cart');
-  revalidatePath('/fr/cart');
+  revalidatePath('/', 'layout');
 }
 
 export async function updateQty(lineItemId: string, quantity: number) {
@@ -98,6 +124,5 @@ export async function updateQty(lineItemId: string, quantity: number) {
   await client.currentCart.updateCurrentCartLineItemQuantity([
     { _id: lineItemId, quantity },
   ]);
-  revalidatePath('/cart');
-  revalidatePath('/fr/cart');
+  revalidatePath('/', 'layout');
 }

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { getWixClient } from '@/lib/wix-server';
 import { t, localeHref, type Locale } from '@/lib/i18n';
 import LanguageSwitcher from './LanguageSwitcher';
+import { CartBadge, CartToast } from './CartFeedback';
 
 async function getCartCount(locale: Locale): Promise<number> {
   try {
@@ -61,32 +62,8 @@ export default async function ShopHeader({ locale }: { locale: Locale }) {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher current={locale} />
-          <Link
-            href={localeHref(locale, '/cart')}
-            className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur px-3 sm:px-4 py-2 text-sm hover:bg-white/15 transition"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-            >
-              <circle cx="9" cy="21" r="1" />
-              <circle cx="20" cy="21" r="1" />
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-            </svg>
-            <span className="hidden sm:inline">{d.nav.cart}</span>
-            {count > 0 && (
-              <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 rounded-full bg-[#9ED63A] text-[#091E2C] text-xs font-bold">
-                {count}
-              </span>
-            )}
-          </Link>
+          <CartBadge count={count} label={d.nav.cart} href={localeHref(locale, '/cart')} />
+          <CartToast locale={locale} />
         </div>
       </div>
     </header>

@@ -9,7 +9,7 @@ import {
 } from '@/lib/i18n';
 import { isPreorder, preorderBadge } from '@/lib/partner-products';
 import { sortCatalog, isFoilBuddyTool } from '@/lib/catalog-order';
-import { addToCart } from '@/app/[locale]/shop/actions';
+import { QuickAddButton } from './CartFeedback';
 import FoilBuddyPicker, { type PickerModel } from './FoilBuddyPicker';
 import { partnerExtra } from '@/lib/partner-products';
 import ContestBanner from './ContestBanner';
@@ -38,18 +38,7 @@ const TRUST_ICONS = [
 ];
 
 function QuickAdd({ id, locale, label, compact }: { id: string; locale: Locale; label: string; compact?: boolean }) {
-  return (
-    <form action={addToCart.bind(null, id, 1, undefined, locale)}>
-      <button
-        type="submit"
-        className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#9ED63A] text-[#0B3C5D] font-bold hover:shadow-[0_0_24px_rgba(158,214,58,0.4)] transition ${
-          compact ? 'w-full px-3 py-2 text-sm' : 'px-6 py-3'
-        }`}
-      >
-        {label}
-      </button>
-    </form>
-  );
+  return <QuickAddButton id={id} locale={locale} label={label} compact={compact} />;
 }
 
 /** Home top: compact hero carrying the featured new tool (photo, price, add to cart),

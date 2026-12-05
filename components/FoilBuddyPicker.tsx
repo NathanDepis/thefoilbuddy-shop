@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { addToCart } from '@/app/[locale]/shop/actions';
+import { useAddToCart } from './CartFeedback';
 import type { Locale } from '@/lib/i18n';
 
 export type PickerChoice = { value: string; label: string; image?: string; colors?: [string, string] };
@@ -46,7 +46,7 @@ export default function FoilBuddyPicker({ models, locale, L }: { models: PickerM
   const m = models[mi];
   const initSel = (mm: PickerModel) => Object.fromEntries(mm.options.map((o) => [o.name, o.choices[0]?.value ?? '']));
   const [sel, setSel] = useState<Record<string, string>>(() => initSel(models[0]));
-  const [pending, setPending] = useState(false);
+  const { add, pending } = useAddToCart(locale);
 
   const pickModel = (i: number) => {
     setMi(i);
@@ -127,21 +127,17 @@ export default function FoilBuddyPicker({ models, locale, L }: { models: PickerM
 
         <div className="mt-4 md:mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
           <p className="hidden md:block text-3xl font-bold text-white mr-2">{m.price}</p>
-          <form
-            action={async () => {
-              setPending(true);
-              await addToCart(m.id, 1, sel, locale);
-            }}
-            className="w-full sm:w-auto"
-          >
+          <div className="w-full sm:w-auto">
             <button
-              type="submit"
+              type="button"
+              onClick={() => add(m.id, 1, sel)}
               disabled={pending}
+              aria-busy={pending}
               className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-[#9ED63A] text-[#0B3C5D] font-bold px-7 py-3 hover:shadow-[0_0_24px_rgba(158,214,58,0.4)] transition disabled:opacity-60"
             >
-              {L.add}
+              {pending ? (locale === 'fr' ? 'Ajout…' : 'Adding…') : L.add}
             </button>
-          </form>
+          </div>
           <Link href={m.href} className="text-sm text-[#4DB8C7] underline-offset-4 hover:underline">
             {L.see}
           </Link>

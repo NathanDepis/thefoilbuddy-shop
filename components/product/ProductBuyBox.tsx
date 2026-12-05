@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
-import { addToCart } from '@/app/[locale]/shop/actions';
+import { useMemo, useState } from 'react';
+import { useAddToCart } from '@/components/CartFeedback';
 import type { Locale } from '@/lib/i18n';
 
 type Choice = {
@@ -87,7 +87,7 @@ export default function ProductBuyBox({
   onSelectedChange: (next: Record<string, string>) => void;
 }) {
   const [qty, setQty] = useState(1);
-  const [isPending, startTransition] = useTransition();
+  const { add, pending: isPending } = useAddToCart(locale);
 
   const activeChoices = useMemo(
     () =>
@@ -99,9 +99,7 @@ export default function ProductBuyBox({
   );
 
   function submit() {
-    startTransition(async () => {
-      await addToCart(productId, qty, selected, locale);
-    });
+    add(productId, qty, selected);
   }
 
   return (
