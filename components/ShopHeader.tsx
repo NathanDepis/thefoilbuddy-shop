@@ -29,7 +29,7 @@ export default async function ShopHeader({ locale }: { locale: Locale }) {
         <div className="flex items-center gap-3 sm:gap-6 min-w-0 flex-shrink">
           <Link
             href={localeHref(locale, '/')}
-            className="flex items-center gap-2 sm:gap-2.5 group min-w-0 flex-shrink"
+            className="flex items-center gap-2 sm:gap-2.5 group shrink-0"
             aria-label="The Foil Buddy"
           >
             <Image
@@ -44,18 +44,24 @@ export default async function ShopHeader({ locale }: { locale: Locale }) {
               The Foil Buddy
             </span>
           </Link>
-          <nav className="flex items-center gap-1 sm:gap-2">
+          <nav className="flex items-center gap-0 sm:gap-2 min-w-0">
             <Link
               href={localeHref(locale, '/shop')}
-              className="rounded-full px-3 py-1.5 text-sm text-white/75 hover:text-white hover:bg-white/5 transition"
+              className="rounded-full px-2 sm:px-3 py-1.5 text-sm text-white/75 hover:text-white hover:bg-white/5 transition"
             >
               {d.nav.shop}
             </Link>
             <Link
               href={localeHref(locale, '/app')}
-              className="rounded-full px-3 py-1.5 text-sm text-white/75 hover:text-white hover:bg-white/5 transition"
+              className="rounded-full px-2 sm:px-3 py-1.5 text-sm text-white/75 hover:text-white hover:bg-white/5 transition"
             >
               {d.nav.app}
+            </Link>
+            <Link
+              href={localeHref(locale, '/ia')}
+              className="hidden min-[350px]:block rounded-full px-2 sm:px-3 py-1.5 text-sm text-white/75 hover:text-white hover:bg-white/5 transition"
+            >
+              {d.nav.ai}
             </Link>
           </nav>
         </div>

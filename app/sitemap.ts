@@ -5,7 +5,7 @@ import { PRODUCT_META } from '@/lib/seo-meta';
 const SITE = 'https://www.thefoilbuddy.com';
 
 const PRODUCT_PATHS = Object.keys(PRODUCT_META.fr).map((s) => `/shop/${encodeURIComponent(s)}`);
-const STATIC_PATHS = ['', '/shop', '/app', ...PRODUCT_PATHS, '/privacy', '/terms', '/legal', '/returns'];
+const STATIC_PATHS = ['', '/shop', '/app', '/ia', ...PRODUCT_PATHS, '/privacy', '/terms', '/legal', '/returns'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

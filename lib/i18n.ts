@@ -7,7 +7,7 @@ export function isLocale(v: string): v is Locale {
 }
 
 type Dict = {
-  nav: { shop: string; app: string; cart: string };
+  nav: { shop: string; app: string; ai: string; cart: string };
   landing: {
     eyebrow: string;
     title: string;
@@ -122,7 +122,7 @@ type Dict = {
 };
 
 const en: Dict = {
-  nav: { shop: 'Shop', app: 'App', cart: 'Cart' },
+  nav: { shop: 'Shop', app: 'App', ai: 'AI', cart: 'Cart' },
   landing: {
     eyebrow: 'Made by wingfoilers, for wingfoilers',
     title: 'The Foil Buddy, and everything else you need on the water.',
@@ -307,7 +307,7 @@ const en: Dict = {
 };
 
 const fr: Dict = {
-  nav: { shop: 'Boutique', app: 'App', cart: 'Panier' },
+  nav: { shop: 'Boutique', app: 'App', ai: 'IA', cart: 'Panier' },
   landing: {
     eyebrow: 'Conçu par des wingfoilers, pour les wingfoilers',
     title: 'Le Foil Buddy, et tout ce qu\'il te faut sur l\'eau.',
