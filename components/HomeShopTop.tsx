@@ -43,7 +43,8 @@ function QuickAdd({ id, locale, label, compact }: { id: string; locale: Locale; 
 
 /** Home top: compact hero carrying the featured new tool (photo, price, add to cart),
  * trust chips, then the Foil Buddy tools grid straight away. */
-export default async function HomeShopTop({ locale, heading }: { locale: Locale; heading?: { title: string; subtitle: string } }) {
+export default async function HomeShopTop({ locale, heading, asH2 }: { locale: Locale; heading?: { title: string; subtitle: string }; asH2?: boolean }) {
+  const HTag = asH2 ? 'h2' : 'h1';
   const all = t(locale);
   const d = all.landing;
   const fr = locale === 'fr';
@@ -120,9 +121,9 @@ export default async function HomeShopTop({ locale, heading }: { locale: Locale;
               <span className="w-1.5 h-1.5 rounded-full bg-[#9ED63A] animate-pulse" />
               {H.kicker}
             </p>
-            <h1 className="mt-3 text-[1.75rem] sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
+            <HTag className="mt-3 text-[1.75rem] sm:text-5xl font-bold leading-[1.08] tracking-tight text-white">
               {heading?.title ?? H.title}
-            </h1>
+            </HTag>
             <p className="mt-3 text-sm sm:text-lg text-white/75 leading-relaxed">{heading?.subtitle ?? H.sub}</p>
             <p className="mt-3 text-sm font-semibold text-white">
               <MadeInBayonne locale={locale} />

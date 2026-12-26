@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { LOCALES } from '@/lib/i18n';
 import { PRODUCT_META } from '@/lib/seo-meta';
+import { COMPARE_LANGS, COMPARE_PATHS } from '@/lib/compare-apps';
 
 const SITE = 'https://www.thefoilbuddy.com';
 
@@ -9,7 +10,15 @@ const STATIC_PATHS = ['', '/shop', '/app', '/ia', ...PRODUCT_PATHS, '/privacy', 
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return LOCALES.flatMap((locale) =>
+  const compareAlt = Object.fromEntries(COMPARE_LANGS.map((l) => [l, `${SITE}${COMPARE_PATHS[l]}`]));
+  const compare = COMPARE_LANGS.map((l) => ({
+    url: `${SITE}${COMPARE_PATHS[l]}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+    alternates: { languages: compareAlt },
+  }));
+  return [...compare, ...LOCALES.flatMap((locale) =>
     STATIC_PATHS.map((path) => ({
       url: `${SITE}/${locale}${path}`,
       lastModified: now,
@@ -19,5 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: Object.fromEntries(LOCALES.map((l) => [l, `${SITE}/${l}${path}`])),
       },
     })),
-  );
+  )];
 }

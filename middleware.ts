@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const SUPPORTED = ['en', 'fr'] as const;
+const COMPARE_ONLY = ['es', 'pt-br', 'it', 'de'];
 const DEFAULT_LOCALE: (typeof SUPPORTED)[number] = 'en';
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   const firstSeg = pathname.split('/')[1];
-  if (SUPPORTED.includes(firstSeg as (typeof SUPPORTED)[number])) {
+  // Extra locales exist only for the SEO comparison pages (app/es, app/pt-br, app/it, app/de).
+  if (SUPPORTED.includes(firstSeg as (typeof SUPPORTED)[number]) || COMPARE_ONLY.includes(firstSeg)) {
     return NextResponse.next();
   }
 

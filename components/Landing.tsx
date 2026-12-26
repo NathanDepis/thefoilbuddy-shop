@@ -8,6 +8,7 @@ import GrainOverlay from './GrainOverlay';
 import StoreBadges from './StoreBadges';
 import AppJsonLd from './AppJsonLd';
 import HomeShopTop from './HomeShopTop';
+import HomeHub from './HomeHub';
 import { appPageT } from '@/lib/app-page-i18n';
 import { SITE_URL } from '@/lib/seo';
 
@@ -27,7 +28,9 @@ export default async function Landing({ locale }: { locale: Locale }) {
       <div className="relative z-[2] max-w-6xl mx-auto px-4 sm:px-8">
         <ShopHeader locale={locale} />
 
-        <HomeShopTop locale={locale} />
+        <HomeHub locale={locale} />
+
+        <HomeShopTop locale={locale} asH2 />
 
         {/* ====== RANGE ====== */}
         <section className="mb-8" aria-label={d.range.title}>
