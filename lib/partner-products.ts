@@ -29,13 +29,11 @@ export const PARTNER_PRODUCTS: Record<string, PartnerExtra> = {
     brand: 'A3D Sport',
     byline: { fr: 'by A3D Sport', en: 'by A3D Sport' },
     href: 'https://a3dsport.fr/',
-    preorderShipsFrom: A3D_SHIPS_FROM,
   },
   'mouthmount-a3d-sport': {
     brand: 'A3D Sport',
     byline: { fr: 'by A3D Sport', en: 'by A3D Sport' },
     href: 'https://a3dsport.fr/',
-    preorderShipsFrom: A3D_SHIPS_FROM,
   },
 };
 
@@ -82,10 +80,7 @@ export function preorderLabel(locale: Locale, slug: string | null | undefined): 
 }
 
 /** Wix product ids of pre-order products (used in the cart, where only ids are known). */
-export const PREORDER_WIX_IDS = new Set<string>([
-  '1bd15d52-5e26-4dc3-948d-a77c428401b4', // A3D pochette
-  'c04cd725-9417-47f2-8447-1de5ea9689f5', // A3D Mouthmount
-]);
+export const PREORDER_WIX_IDS = new Set<string>([]);
 export function preorderCartNote(locale: Locale): string {
   return locale === 'fr' ? 'Précommande — expédition fin décembre' : 'Pre-order — ships end of December';
 }
