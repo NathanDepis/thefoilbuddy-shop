@@ -6,7 +6,7 @@ import { COMPARE_LANGS, COMPARE_PATHS } from '@/lib/compare-apps';
 const SITE = 'https://www.thefoilbuddy.com';
 
 const PRODUCT_PATHS = Object.keys(PRODUCT_META.fr).map((s) => `/shop/${encodeURIComponent(s)}`);
-const STATIC_PATHS = ['', '/shop', '/app', '/ia', ...PRODUCT_PATHS, '/privacy', '/terms', '/legal', '/returns'];
+const STATIC_PATHS = ['', '/shop', '/app', '/ia', '/about', ...PRODUCT_PATHS, '/privacy', '/terms', '/legal', '/returns'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

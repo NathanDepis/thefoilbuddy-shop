@@ -9,6 +9,7 @@ export default function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
 
   const links: { href: string; label: string }[] = [
+    { href: '/about', label: locale === 'fr' ? 'À propos' : 'About' },
     { href: '/ia', label: locale === 'fr' ? 'TheFoilBuddy avec ton IA' : 'TheFoilBuddy with your AI' },
     { href: '/legal', label: d.legal },
     { href: '/terms', label: d.terms },
